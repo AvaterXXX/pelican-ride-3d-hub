@@ -131,7 +131,7 @@ export class UI {
         <span class="key">H</span> 隐藏界面
       </div>
 
-      <div class="build-credit"><span class="bc-star">✦</span>全部由 <b>DeepSeek V4.1 Flash 1017</b> 构建 · 耗时约 2 小时 · 估算成本约 US$0.44</div>
+      <div class="build-credit"><span class="bc-star">✦</span>全部由 <b>DeepSeek V4.1 Flash 1017</b> 构建 · 耗时约 2 小时 · 成本约 US$2.44</div>
 
       <div class="toast" id="toast"></div>
       <div class="fade" id="fade"></div>
