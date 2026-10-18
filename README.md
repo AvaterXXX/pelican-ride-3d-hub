@@ -7,7 +7,7 @@
 
 一个单文件、可离线运行的 Three.js 3D 互动网页：鹈鹕骑自行车、换乘敞篷跑车，并支持可移动电影镜头、自动/手动驾驶以及昼夜调节。
 
-**Built by DeepSeek V4.1 Flash 1017 · ~16 h · approx. US$0.44**
+**Built by DeepSeek V4.1 Flash 1017 · ~2 h · approx. US$0.44**
 
 ## 构建信息
 
