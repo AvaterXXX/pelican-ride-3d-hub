@@ -1,6 +1,13 @@
 # PELICAN · RIDE / 鹈鹕公路
 
+**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d/>
+**GitHub 仓库：** <https://github.com/AvaterXXX/pelican-ride-3d>
+
+[![PELICAN · RIDE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d/)
+
 一个单文件、可离线运行的 Three.js 3D 互动网页：鹈鹕骑自行车、换乘敞篷跑车，并支持可移动电影镜头、自动/手动驾驶以及昼夜调节。
+
+**Built by DeepSeek V4.1 Flash 1017 · ~16 h · approx. US$0.44**
 
 ## 构建信息
 
@@ -108,16 +115,21 @@ Netlify 免费计划 `$0`，有全球 CDN 和自定义域名；Drop 页面支持
 
 适合：现在就想发一个链接给朋友测试，不想配置 Git。
 
-### 5. GitHub Pages（适合长期维护和开源）
+### 5. GitHub Pages（本项目当前使用的发布方式）
 
 GitHub Pages 对公开仓库免费，官方限制为站点最大 1 GB、每月约 100 GB 软带宽上限。适合把源码和成品一起托管，用 Git 管理版本。
 
-1. 新建 GitHub 公开仓库
-2. 把 `index.html` 放在仓库根目录
-3. Settings → Pages → Deploy from a branch → `main` / `root`
-4. 获得 `https://用户名.github.io/仓库名/`
+本项目已发布在：
 
-适合：你以后还会继续改这个项目，或者想公开源码。
+- 在线试玩：<https://avaterxxx.github.io/pelican-ride-3d/>
+- 源码仓库：<https://github.com/AvaterXXX/pelican-ride-3d>
+
+以后更新时：
+
+1. 修改并重新构建 `index.html`
+2. `git add -A && git commit -m "update"`
+3. `git push origin main`
+4. GitHub Pages 会自动重新发布
 
 ## 选择建议
 
