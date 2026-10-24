@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a19" />
+    <meta name="description" content="一只鹈鹕，一辆自行车，一条通往日落的公路。可交互的 3D 公路电影。" />
+    <title>PELICAN ODYSSEY — 鹈鹕公路狂想</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111a19'/%3E%3Cpath d='M13 37c6-14 21-19 30-12l11 2-10 6c-2 13-22 14-31 4Z' fill='%23f27a4b'/%3E%3Ccircle cx='39' cy='26' r='2' fill='%23111a19'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Z"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H3v13h18V7h-4l-2.5-3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-steering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 11h18M12 14v7M10.5 10.5 6 7m7.5 3.5L18 7"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17h18M5 21h14M7 17a5 5 0 0 1 10 0M12 2v3M3 8l2 2m14 0 2-2"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M7 16h10"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-9h5l5 9M9 7l6 9H5m5-9L8 4h4m3 3 2-3h3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 7 2-4h10l2 4m-16 0h18v10H3V7Zm2 10v3m14-3v3"/><path d="M6 12h2m8 0h2M7 7h10"/></symbol>
+      <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h5a3 3 0 1 1-3 3"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 3v18M17 3v18M3 8h4m-4 4h4m-4 4h4m10-8h4m-4 4h4m-4 4h4"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="4"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </svg>
+
+    <main id="experience" aria-label="鹈鹕公路 3D 交互电影">
+      <div id="scene" aria-label="可拖动旋转的 3D 场景"></div>
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="letterbox top" aria-hidden="true"></div>
+      <div class="letterbox bottom" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Pelican Odyssey 首页">
+          <span class="brand-mark"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M4 24C10 8 25 4 33 13l10 2-10 6c-3 13-21 12-29 3Z"/><path d="M8 26c9 1 15-2 19-9M12 14 6 8m12 4L15 3"/><circle cx="31" cy="13" r="1.4"/></svg></span>
+          <span class="brand-type">PELICAN<span>ODYSSEY</span></span>
+        </a>
+        <nav class="top-nav" aria-label="主导航">
+          <button class="nav-link active" id="film-mode"><span class="tiny-dot"></span>影片体验</button>
+          <button class="nav-link" id="help-open">操作指南<svg class="icon small"><use href="#i-info"/></svg></button>
+        </nav>
+        <div class="top-actions">
+          <span class="live-badge"><span></span>LIVE RENDER</span>
+          <button class="text-button sound-button" id="sound-toggle" aria-label="开启环境声音" aria-pressed="false"><svg class="icon"><use href="#i-muted"/></svg><span>声音关闭</span></button>
+          <span class="action-divider"></span>
+          <button class="icon-button" id="fullscreen-toggle" aria-label="全屏" title="全屏"><svg class="icon"><use href="#i-expand"/></svg></button>
+        </div>
+      </header>
+
+      <section class="hero-copy" aria-live="polite">
+        <div class="eyebrow"><span></span><span id="chapter-label">CHAPTER 01 · THE COASTAL RUN</span></div>
+        <h1 id="hero-title">生而会飞，<br />偏爱骑行<span>。</span></h1>
+        <p id="hero-description">日落、海风，和一只不按常理出行的鹈鹕。<br />下一段旅程，由你掌镜。</p>
+        <div class="edition-tag"><svg class="icon small"><use href="#i-film"/></svg>一部由你执导的公路电影</div>
+      </section>
+
+      <aside class="location-card" aria-label="场景信息">
+        <div class="location-top"><span class="tiny-dot"></span>SCENE LOCATION</div>
+        <div class="location-name">海岸一号公路</div>
+        <div class="coordinates">36°16′ N &nbsp; 121°48′ W</div>
+        <div class="location-rule"></div>
+        <div class="atmosphere-label"><span>光线氛围</span><span id="atmosphere-time">18:42</span></div>
+        <div class="atmosphere-switch" role="group" aria-label="光线氛围">
+          <button class="active" data-atmosphere="sunset" aria-pressed="true"><svg class="icon"><use href="#i-sunset"/></svg><span>日落</span></button>
+          <button data-atmosphere="blue" aria-pressed="false"><svg class="icon"><use href="#i-wind"/></svg><span>蓝调</span></button>
+          <button data-atmosphere="night" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg><span>星夜</span></button>
+        </div>
+      </aside>
+
+      <div class="camera-tools" role="group" aria-label="场景工具">
+        <button class="tool-button" id="zoom-in" aria-label="拉近镜头" title="拉近镜头"><svg class="icon"><use href="#i-plus"/></svg></button>
+        <button class="tool-button" id="zoom-out" aria-label="拉远镜头" title="拉远镜头"><svg class="icon"><use href="#i-minus"/></svg></button>
+        <span></span>
+        <button class="tool-button" id="camera-reset" aria-label="重置镜头" title="重置镜头 · R"><svg class="icon"><use href="#i-reset"/></svg></button>
+        <button class="tool-button" id="snapshot" aria-label="保存画面" title="保存画面"><svg class="icon"><use href="#i-camera"/></svg></button>
+        <button class="tool-button" id="pause-toggle" aria-label="暂停动画" title="暂停 · 空格" aria-pressed="false"><svg class="icon"><use href="#i-pause"/></svg></button>
+      </div>
+
+      <section class="telemetry" aria-label="行驶信息">
+        <div class="telemetry-heading"><span class="record-dot"></span><span id="mode-status">自在骑行中</span><span class="telemetry-line"></span><span id="wind-status">海风 12 KM/H</span></div>
+        <div class="speed-readout"><span id="speed-value">024</span><div><span>KM/H</span><small id="speed-caption">CRUISING SPEED</small></div></div>
+        <div class="speed-track"><span id="speed-fill"></span></div>
+      </section>
+
+      <div class="view-hint" id="view-hint"><svg class="icon"><use href="#i-mouse"/></svg><span>拖动旋转<span class="hint-dot">·</span>滚轮缩放</span><kbd>360°</kbd></div>
+
+      <section class="control-dock" aria-label="电影控制台">
+        <div class="journey-switch" role="group" aria-label="旅程篇章">
+          <button class="active" id="cycle-tab" data-phase="cycle"><svg class="icon"><use href="#i-bike"/></svg><span>自在骑行</span><small>01</small></button>
+          <button id="car-tab" data-phase="car"><svg class="icon"><use href="#i-car"/></svg><span>公路驰骋</span><small>02</small></button>
+        </div>
+        <div class="dock-main">
+          <div class="dock-intro">
+            <span class="dock-eyebrow" id="dock-eyebrow">YOUR RIDE. YOUR FILM.</span>
+            <strong id="dock-title">骑行控制台</strong>
+            <span class="dock-subtitle" id="dock-subtitle"><span></span>所有系统，准备就绪</span>
+          </div>
+          <div class="control-group speed-control">
+            <label id="speed-label">骑行节奏<span>01</span></label>
+            <div class="segmented speed-options" role="group" aria-label="速度选项">
+              <button data-speed="0"><span>悠游</span></button>
+              <button class="active" data-speed="1"><span>巡航</span></button>
+              <button data-speed="2"><span>疾驰</span></button>
+            </div>
+          </div>
+          <div class="control-group action-control">
+            <label for="cycle-action" id="action-label">鹈鹕动作<span>02</span></label>
+            <div class="select-wrap" id="cycle-action-wrap"><select id="cycle-action"><option value="pedal">自由踩踏</option><option value="coast">张开双翼</option><option value="stand">站立骑行</option><option value="wave">挥手致意</option></select><svg class="icon small"><use href="#i-chevron"/></svg></div>
+            <div class="segmented drive-options hidden" id="drive-options" role="group" aria-label="驾驶模式"><button class="active" data-drive="auto"><svg class="icon small"><use href="#i-orbit"/></svg>自动驾驶</button><button data-drive="manual"><svg class="icon small"><use href="#i-steering"/></svg>手动驾驶</button></div>
+          </div>
+          <div class="control-group camera-control">
+            <label>电影镜头<span>03</span></label>
+            <div class="camera-options" role="group" aria-label="镜头选项">
+              <button class="active" data-camera="director" title="导演镜头"><svg class="icon"><use href="#i-film"/></svg><span>导演</span></button>
+              <button data-camera="free" title="自由镜头"><svg class="icon"><use href="#i-orbit"/></svg><span>自由</span></button>
+              <button data-camera="close" title="特写镜头"><svg class="icon"><use href="#i-focus"/></svg><span>特写</span></button>
+              <button class="hidden" data-camera="hood" title="车头镜头"><svg class="icon"><use href="#i-car"/></svg><span>车头</span></button>
+            </div>
+          </div>
+          <div class="primary-control">
+            <button class="primary-button" id="primary-action"><span id="primary-label">驾车出发</span><svg class="icon"><use href="#i-arrow"/></svg><kbd id="primary-key">C</kbd></button>
+            <button class="return-button hidden" id="return-cycle"><svg class="icon small"><use href="#i-back"/></svg>返回骑行</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="manual-controls hidden" id="manual-controls" aria-label="触屏驾驶控制">
+        <div><button data-control="left" aria-label="左转">←</button><button data-control="right" aria-label="右转">→</button></div>
+        <div><button data-control="brake" aria-label="刹车">刹车</button><button class="accelerate" data-control="forward" aria-label="加速">加速</button></div>
+      </div>
+
+      <div class="transition-overlay hidden" id="transition-overlay" aria-live="assertive">
+        <span class="transition-line"></span><span id="transition-text">正在下车</span><small>A CHANGE OF PACE</small>
+      </div>
+      <div class="toast" id="toast" role="status"><svg class="icon"><use href="#i-check"/></svg><span></span></div>
+      <div class="loading-screen" id="loading-screen"><div class="loader-bird">P<span>·</span>O</div><span>正在布置日落与海风</span><div class="loader-track"><i></i></div><small>AN INTERACTIVE ROAD FILM</small></div>
+    </main>
+
+    <dialog id="help-dialog" class="help-dialog">
+      <button class="dialog-close icon-button" id="help-close" aria-label="关闭操作指南"><svg class="icon"><use href="#i-x"/></svg></button>
+      <span class="eyebrow"><span></span>BEHIND THE SCENES</span>
+      <h2>你的公路电影，<br />由你执导。</h2>
+      <p class="help-intro">不必赶路，享受路上的每一帧。所有场景均为实时 3D 渲染。</p>
+      <div class="help-grid">
+        <div><svg class="icon"><use href="#i-mouse"/></svg><strong>自由掌镜</strong><p>拖动场景环绕视角，滚动滚轮缩放。导演模式会自动运镜。</p></div>
+        <div><svg class="icon"><use href="#i-bike"/></svg><strong>骑行与转场</strong><p>选择骑行节奏和动作，按 <kbd>C</kbd> 或点击「驾车出发」换车。</p></div>
+        <div><svg class="icon"><use href="#i-steering"/></svg><strong>接管方向盘</strong><p>汽车中按 <kbd>M</kbd> 切换手动。<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键驾驶。</p></div>
+        <div><svg class="icon"><use href="#i-film"/></svg><strong>影院操作</strong><p><kbd>V</kbd> 切换镜头，<kbd>空格</kbd> 暂停。手动驾驶时空格为刹车。</p></div>
+      </div>
+      <button class="primary-button help-start" id="help-start">好戏开场<svg class="icon"><use href="#i-arrow"/></svg></button>
+      <div class="help-footer">DESIGNED FOR THE WANDERER IN YOU. <span>PELICAN ODYSSEY © 2026</span></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
