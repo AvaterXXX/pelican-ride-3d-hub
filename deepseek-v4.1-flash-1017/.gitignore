@@ -1,0 +1,9 @@
+# dependencies
+source/node_modules/
+
+# local build output (the deployable copy lives in public/)
+source/dist/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
