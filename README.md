@@ -9,8 +9,8 @@
 
 | # | 模型 | 厂商 | 构建工具 | 发布 | 耗时 | Token | 模型请求 | 成本 | 试玩 |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | DeepSeek V4.1 Flash 1017 | DeepSeek | dsh | 2026-10-18 | 38 min 38 s | ≈ 80.73 M | 277 | ≈ US$2.44 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017) |
-| 2 | MiniMax M3.1 Flash | MiniMax | MiniMax Code | 2026-10-19 | 58 min 51 s | ≈ 101.15 M | 375 | — | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash) |
+| 1 | DeepSeek V4.1 Flash 1017 | DeepSeek | dsh | 2026-10-18 | ~2 h | ≈ 80.73 M | 277 | ≈ US$2.44 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017) |
+| 2 | MiniMax M3.1 Flash | MiniMax | MiniMax Code | 2026-10-19 | 约 3 小时 | ≈ 101.15 M | 375 | — | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash) |
 | 3 | GLM-5.3-Flash | 智谱 GLM | ZCode | 2026-10-19 | 65 min 56 s | ≈ 11.06 M | 62 | — | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.3-flash/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.3-flash) |
 | 4 | Kimi K3.1 Pro | Kimi | Kimi Code Desktop | 2026-10-24 | ~2 h 52 min | ≈ 37.07 M | 210 | ≈ US$9.81 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/kimi-k3.1-pro/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro) |
 | 5 | GLM-5.4 | 智谱 GLM | ZCode | 2026-12-01 | 54 min 35 s | ≈ 5.78 M | 48 | 订阅套餐 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.4) |
@@ -36,23 +36,8 @@ pelican-ride-3d-hub/
 
 缩略图来源：GLM-5.3-Flash、GLM-5.4、MiniMax-M4 为发布时的实测截图，其余三个取自各目录自带的 `preview.png`。
 
-## 数据口径
-
-- **耗时**：从提示词发出到成品交付的那一轮对话的时长；MiniMax-M4 为 5 段对话时长之和（不含等待与隔夜空闲）。
-- **Token**：「输入（含缓存命中）+ 输出」的合计。
-- 除 Kimi 版取自其 README 外，其余五个版本都取自本机构建会话的日志，逐条聚合；明细见各目录的 README。
-- DeepSeek 版与 MiniMax M3.1 Flash 版的 README 里自述的耗时（约 2 h / 约 3 小时）是当时的估算，与日志不一致，上表以日志为准；
-  这两个会话之后的清理、发布等对话（整段会话合计 133.70 M / 121.21 M tokens）未计入。
-- 成本一栏取自各 README 记录的等效折算；GLM-5.4 与 MiniMax-M4 走订阅套餐，不按量计费。
-
 ## 共用的提示词
 
 > 你给我做一个网页 3D展示的鹈鹕骑自行车 注意镜头应该可以移动，且整体感觉要类似好莱坞大片 背景等内容你自行创造
 > 功能以及自行车动作等应该有多种选项 同时应该存在骑车按钮，点击后鹈鹕从自行车上下来进入骑车驾驶位开始开汽车
 > 这里应该有车内视角和车外视角多种可选 也可以自动驾驶以及人工手动接管驾驶
-
-- GLM-5.3-Flash、MiniMax M3.1 Flash：与上面完全一致。
-- DeepSeek：末尾多了四项要求——手动接管应该支持 WASD 键盘按键、禁止穿模、动作要灵活、白天黑夜应该可调节。
-- GLM-5.4：末尾多了「放到glm5.4目录中」。
-- MiniMax-M4：末尾多了「禁止读取项目内的其他代码 你自己从头做」。
-- Kimi：当时使用的提示词未记录。

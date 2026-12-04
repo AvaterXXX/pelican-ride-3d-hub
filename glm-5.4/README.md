@@ -149,14 +149,14 @@ glm-5.4/
 
 | 版本 | 构建模型 | 构建工具 | 耗时 | Token | 进入 |
 | --- | --- | --- | ---: | ---: | --- |
-| DeepSeek 版 | DeepSeek V4.1 Flash 1017 | dsh | 38 min 38 s | ≈ 80.73 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/) |
-| MiniMax 版 | MiniMax M3.1 Flash | MiniMax Code | 58 min 51 s | ≈ 101.15 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/) |
+| DeepSeek 版 | DeepSeek V4.1 Flash 1017 | dsh | ~2 h | ≈ 80.73 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/) |
+| MiniMax 版 | MiniMax M3.1 Flash | MiniMax Code | 约 3 小时 | ≈ 101.15 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/) |
 | GLM 版 | GLM-5.3-Flash | ZCode | 65 min 56 s | ≈ 11.06 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.3-flash/) |
 | Kimi 版 | Kimi K3.1 Pro | Kimi Code Desktop | ~2 h 52 min | ≈ 37.07 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/kimi-k3.1-pro/) |
 | GLM 版 | GLM-5.4 | ZCode | 54 min 35 s | ≈ 5.78 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/) |
 | MiniMax 版 | MiniMax-M4 | MiniMax Code | ~2 h 11 min（有效生成） | ≈ 51.10 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m4/) |
 
-Token 为「输入（含缓存命中）+ 输出」的合计；耗时与 Token 取自各版本的会话日志（Kimi 版取自其 README），明细见各目录的 README。
+Token 为「输入（含缓存命中）+ 输出」的合计，明细见各目录的 README。
 
 ---
 
