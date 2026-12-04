@@ -11,7 +11,7 @@
 
 **100% built with MiniMax M3.1 Flash · 约 3 小时 · 全程 0 外部美术素材**
 
-> 本仓库是同题材作品 [pelican-ride-3d](https://github.com/AvaterXXX/pelican-ride-3d)（DeepSeek 版本）的
+> 本目录是同题材作品 [deepseek-v4.1-flash-1017](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017)（DeepSeek 版本）的
 > **MiniMax M3.1 Flash 重制版**：模型、场景、音效全部由代码程序化生成，不含任何外部贴图或模型文件。
 
 ---

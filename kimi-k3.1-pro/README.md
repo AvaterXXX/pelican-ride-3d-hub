@@ -11,10 +11,10 @@
 
 **100% built with Kimi Code · K3.1 Pro · ~2 h 52 min · ≈ 37.07 M tokens · approx. US$9.81 · 0 外部美术素材**
 
-> 本仓库是同题材作品的 **Kimi K3.1 Pro 版本**，与
-> [pelican-ride-3d-minimaxM3.1-flash](https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash) ·
-> [pelican-ride-3d-glm-5.3-flash](https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash) ·
-> [pelican-ride-3d](https://github.com/AvaterXXX/pelican-ride-3d)（DeepSeek 版）同题不同作者。
+> 本目录是同题材作品的 **Kimi K3.1 Pro 版本**，与
+> [minimax-m3.1-flash](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash) ·
+> [glm-5.3-flash](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.3-flash) ·
+> [deepseek-v4.1-flash-1017](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017)（DeepSeek 版）同题不同作者。
 > 所有模型、场景、材质、音效均由代码程序化生成，不含任何外部贴图或模型文件。
 
 ---
@@ -75,12 +75,12 @@
 
 ## 同一题目的四个版本
 
-| 版本 | 构建模型 | 耗时 | 成本 | 仓库 |
+| 版本 | 构建模型 | 耗时 | 成本 | 目录 |
 | --- | --- | ---: | ---: | --- |
-| **Kimi 版（本仓库）** | Kimi K3.1 Pro | ~2 h 52 min | ~US$9.81 | [pelican-ride-3d-kimi-k3.1-pro](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro) |
-| MiniMax 版 | MiniMax M3.1 Flash | ~3 h | — | [pelican-ride-3d-minimaxM3.1-flash](https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash) |
-| GLM 版 | GLM-5.3-Flash | — | — | [pelican-ride-3d-glm-5.3-flash](https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash) |
-| DeepSeek 版 | DeepSeek V4.1 Flash 1017 | ~2 h | ~US$2.44 | [pelican-ride-3d](https://github.com/AvaterXXX/pelican-ride-3d) |
+| **Kimi 版（本目录）** | Kimi K3.1 Pro | ~2 h 52 min | ~US$9.81 | [kimi-k3.1-pro](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro) |
+| MiniMax 版 | MiniMax M3.1 Flash | ~3 h | — | [minimax-m3.1-flash](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash) |
+| GLM 版 | GLM-5.3-Flash | — | — | [glm-5.3-flash](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.3-flash) |
+| DeepSeek 版 | DeepSeek V4.1 Flash 1017 | ~2 h | ~US$2.44 | [deepseek-v4.1-flash-1017](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017) |
 
 ---
 
