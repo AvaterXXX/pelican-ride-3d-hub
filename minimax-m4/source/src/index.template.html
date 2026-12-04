@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>鹈鹕：公路之王 · PELICAN: KING OF THE ROAD</title>
+<style>
+:root { --gold: #e9b44c; --ink: #f3efe6; --dim: rgba(243,239,230,.62); --glass: rgba(12,12,16,.6); --line: rgba(255,255,255,.11); --red: #d7263d; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden; font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+.serif { font-family: "Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC",serif; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+#stage.drag { cursor: grabbing; }
+.bar { position: fixed; left: 0; right: 0; height: 0; background: #000; z-index: 5; transition: height .9s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.bar.top { top: 0; } .bar.bot { bottom: 0; }
+body.scope .bar { height: max(0px, calc((100vh - 100vw / 2.39) / 2)); }
+#fade { position: fixed; inset: 0; background: #000; opacity: 0; z-index: 6; pointer-events: none; transition: opacity .6s linear; }
+#fade.on { opacity: 1; }
+#titles { position: fixed; inset: 0; z-index: 7; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+#titles .line { opacity: 0; transition: opacity 1s ease, letter-spacing 5s linear; letter-spacing: .3em; text-indent: .3em; text-shadow: 0 0 30px rgba(233,180,76,.25); }
+#titles .line.show { opacity: 1; letter-spacing: .42em; }
+#titles .present { font-size: 15px; color: var(--dim); }
+#titles .present small { display: block; font-size: 11px; letter-spacing: .7em; color: var(--gold); margin-bottom: 18px; font-family: Georgia, "Times New Roman", serif; }
+#titles .serif { font-size: clamp(26px, 4.2vw, 54px); }
+#titles .main { font-size: clamp(34px, 6.4vw, 92px); font-weight: 700; color: #fff; }
+#titles .main small { display: block; font-size: 13px; letter-spacing: .9em; color: var(--gold); margin-bottom: 22px; font-weight: 400; font-family: "PingFang SC","Microsoft YaHei",sans-serif; }
+#titles .main em { display: block; font-style: normal; font-size: 13px; letter-spacing: .8em; color: var(--dim); margin-top: 26px; font-family: Georgia, "Times New Roman", serif; }
+#card { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .25s; text-shadow: 0 4px 30px #000; }
+#card.show { opacity: 1; }
+#card b { font-size: clamp(60px, 12vw, 170px); font-weight: 900; letter-spacing: .08em; color: #fff; font-family: Georgia, "Times New Roman", serif; }
+#card span { font-size: 18px; letter-spacing: .6em; color: var(--gold); margin-top: 8px; }
+#caption { position: fixed; left: 0; right: 0; bottom: 96px; text-align: center; z-index: 8; font-size: clamp(16px, 1.9vw, 24px); letter-spacing: .28em; text-indent: .28em; text-shadow: 0 2px 14px #000, 0 0 3px #000; opacity: 0; transition: opacity .8s; pointer-events: none; padding: 0 24px; }
+#caption.show { opacity: 1; }
+
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; transition: opacity .4s; }
+body.nohud #hud { opacity: 0; }
+body.nohud #hud > * { pointer-events: none !important; }
+body.cinema #hud { opacity: 0; }
+body.cinema #hud > * { pointer-events: none !important; }
+#hud > * { pointer-events: auto; }
+#brand { position: absolute; left: 28px; top: 20px; pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+#brand b { display: block; font-size: 19px; letter-spacing: .34em; font-weight: 700; }
+#brand span { display: block; font-size: 9px; letter-spacing: .52em; color: var(--gold); margin-top: 5px; font-family: Georgia, serif; }
+#status { position: absolute; right: 22px; top: 20px; display: flex; gap: 8px; pointer-events: none; }
+.chip { padding: 6px 12px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 999px; font-size: 12px; letter-spacing: .1em; white-space: nowrap; color: var(--ink); }
+#st-speed { font-variant-numeric: tabular-nums; min-width: 78px; text-align: center; }
+#panel-toggle { position: absolute; left: 24px; top: 72px; cursor: pointer; }
+#panel-toggle:hover { background: rgba(255,255,255,.16); }
+#panel { position: absolute; left: 24px; top: 110px; width: 316px; max-height: calc(100vh - 134px); overflow: auto; background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px 10px; scrollbar-width: thin; transition: opacity .25s, transform .25s; transform-origin: top left; }
+#panel.closed { opacity: 0; transform: scale(.96); pointer-events: none; }
+details { border-top: 1px solid var(--line); padding: 8px 0 10px; }
+details:first-child { border-top: 0; }
+summary { cursor: pointer; list-style: none; font-size: 11px; letter-spacing: .34em; color: var(--gold); padding: 3px 0; display: flex; align-items: center; justify-content: space-between; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 14px; letter-spacing: 0; opacity: .7; }
+details[open] summary::after { content: "–"; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+button { font: inherit; color: var(--ink); background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 8px; padding: 7px 2px; font-size: 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .08s; }
+button:hover { background: rgba(255,255,255,.16); }
+button:active { transform: scale(.96); }
+button.on { background: var(--gold); color: #17120a; border-color: var(--gold); font-weight: 600; }
+button.shot { border-style: dashed; }
+.row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--dim); }
+.row span { flex: 0 0 56px; letter-spacing: .08em; }
+.row em { flex: 0 0 62px; text-align: right; font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--gold); height: 18px; margin: 0; cursor: pointer; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.seg button { padding: 8px 4px; }
+.swatches { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+.swatches i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); cursor: pointer; transition: transform .15s, border-color .15s; }
+.swatches i.on { border-color: #fff; transform: scale(1.18); }
+.swatches span { font-size: 11px; color: var(--dim); letter-spacing: .1em; margin-left: 4px; }
+.hint, .help { font-size: 11px; line-height: 1.75; color: var(--dim); margin-top: 9px; letter-spacing: .04em; }
+.help b { color: var(--ink); font-weight: 600; }
+#cams { position: absolute; left: 356px; right: 196px; bottom: 24px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-content: flex-end; pointer-events: none; }
+#cams button { pointer-events: auto; padding: 7px 12px; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+#cams button.on { background: var(--ink); color: #141414; border-color: var(--ink); }
+#cams .lbl { align-self: center; font-size: 10px; letter-spacing: .4em; color: var(--gold); margin-right: 4px; text-shadow: 0 1px 6px #000; }
+#cta { position: absolute; right: 24px; bottom: 24px; padding: 14px 20px; font-size: 16px; letter-spacing: .22em; border-radius: 12px; background: linear-gradient(135deg, #e9b44c, #d7263d); color: #fff; border: 0; box-shadow: 0 10px 30px rgba(215,38,61,.4); font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.35); }
+#cta:hover { background: linear-gradient(135deg, #f3c566, #e23a51); }
+#pad { position: absolute; left: 0; right: 0; bottom: 76px; display: none; justify-content: space-between; padding: 0 24px; pointer-events: none; }
+#pad.show { display: flex; }
+#pad div { display: flex; gap: 10px; pointer-events: auto; }
+#pad button { width: 68px; height: 68px; border-radius: 50%; font-size: 13px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+#pad button.on { background: var(--gold); }
+#toast { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+#toast.show { opacity: 1; }
+
+#start { position: fixed; inset: 0; z-index: 20; background: radial-gradient(ellipse at 50% 60%, #1a1210 0%, #050404 55%, #000 100%); display: flex; align-items: center; justify-content: center; text-align: center; transition: opacity .8s; }
+#start.gone { opacity: 0; pointer-events: none; }
+#start h1 { margin: 0; font-size: clamp(38px, 7.4vw, 104px); letter-spacing: .28em; text-indent: .28em; font-weight: 700; background: linear-gradient(180deg, #fff 20%, #e9b44c 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#start .s-top { font-size: 11px; letter-spacing: .8em; text-indent: .8em; color: var(--gold); margin-bottom: 26px; font-family: Georgia, serif; }
+#start .s-sub { font-size: 13px; letter-spacing: .7em; text-indent: .7em; color: var(--dim); margin-top: 16px; font-family: Georgia, serif; }
+#start .s-tag { font-size: 13px; letter-spacing: .4em; color: var(--dim); margin: 34px 0 26px; }
+#go { padding: 15px 34px; font-size: 16px; letter-spacing: .4em; text-indent: .4em; border-radius: 999px; background: linear-gradient(135deg, #e9b44c, #d7263d); color: #fff; border: 0; font-weight: 700; box-shadow: 0 10px 40px rgba(215,38,61,.45); }
+#go:disabled { opacity: .45; cursor: wait; }
+#start .s-hint { font-size: 11px; letter-spacing: .2em; color: rgba(243,239,230,.4); margin-top: 26px; }
+#err { position: fixed; left: 0; right: 0; bottom: 20px; z-index: 30; text-align: center; color: #ff8a8a; font-size: 13px; white-space: pre-wrap; pointer-events: none; }
+@media (max-width: 860px) {
+  #cams { left: 12px; right: 12px; bottom: 84px; }
+  #cta { right: 12px; bottom: 14px; padding: 11px 14px; font-size: 14px; }
+  #panel { left: 12px; top: 104px; width: min(316px, calc(100vw - 24px)); }
+  #panel-toggle { left: 12px; }
+  #brand { left: 14px; } #brand b { font-size: 15px; }
+  #status { right: 10px; gap: 4px; } .chip { padding: 5px 8px; font-size: 11px; }
+  #caption { bottom: 150px; }
+  #pad { bottom: 140px; }
+}
+</style>
+</head>
+<body class="scope">
+<canvas id="stage" tabindex="0"></canvas>
+<i class="bar top"></i><i class="bar bot"></i>
+<div id="fade" class="on"></div>
+<div id="titles"></div>
+<div id="card"><b></b><span></span></div>
+<div id="caption" class="serif"></div>
+
+<div id="hud">
+  <div id="brand"><b class="serif">鹈鹕：公路之王</b><span>PELICAN · KING OF THE ROAD</span></div>
+  <div id="status"><span class="chip" id="st-mode">骑行中</span><span class="chip" id="st-speed">0 km/h</span><span class="chip" id="st-time">金色黄昏</span></div>
+  <button id="panel-toggle" class="chip">导演台</button>
+  <aside id="panel">
+    <details id="sec-bike" open>
+      <summary>骑行 · 动作</summary>
+      <div class="grid" id="acts"></div>
+      <label class="row"><span>骑行速度</span><input type="range" id="bike-speed" min="0" max="60" step="1" value="26"><em id="bike-speed-v">26 km/h</em></label>
+    </details>
+    <details id="sec-car" open>
+      <summary>驾驶 · 汽车</summary>
+      <div class="seg" id="drive-mode"><button data-drive="auto" class="on">自动驾驶</button><button data-drive="manual">人工接管</button></div>
+      <label class="row"><span>巡航速度</span><input type="range" id="car-speed" min="60" max="240" step="5" value="140"><em id="car-speed-v">140 km/h</em></label>
+      <div class="swatches" id="paints"></div>
+      <div class="hint" id="drive-hint"></div>
+    </details>
+    <details id="sec-scene" open>
+      <summary>场景 · 时间与效果</summary>
+      <div class="grid" id="times"></div>
+      <div class="grid" id="toggles"></div>
+    </details>
+    <details id="sec-help">
+      <summary>操作说明</summary>
+      <div class="help">
+        <b>镜头</b>：左键拖动旋转 · 滚轮缩放 · 右键或 Shift+拖动平移 · 双击复位。车内视角拖动即转头。<br>
+        <b>快捷键</b>：C 上/下车 · 1–9 切机位 · 空格 兔跳/手刹 · T 切换时间 · M 配乐 · H 隐藏界面 · F 全屏 · R 镜头复位<br>
+        <b>骑行</b>：W/S 调速<br>
+        <b>手动驾驶</b>：W/↑ 油门 · S/↓ 刹车 · A D/← → 转向 · Shift 氮气 · 空格 手刹漂移
+      </div>
+    </details>
+  </aside>
+  <nav id="cams"></nav>
+  <button id="cta">🚗 上车</button>
+  <div id="pad">
+    <div><button data-pad="left">◀ 左</button><button data-pad="right">右 ▶</button></div>
+    <div><button data-pad="nitro">氮气</button><button data-pad="brake">刹车</button><button data-pad="gas">油门</button></div>
+  </div>
+  <div id="toast" class="chip"></div>
+</div>
+
+<div id="start">
+  <div>
+    <div class="s-top">MINIMAX PICTURES</div>
+    <h1 class="serif">鹈鹕：公路之王</h1>
+    <div class="s-sub">PELICAN · KING OF THE ROAD</div>
+    <div class="s-tag" id="s-tag">一部由你执导的 3D 公路电影</div>
+    <button id="go" disabled>正在布置片场…</button>
+    <div class="s-hint">拖动鼠标移动镜头 · 滚轮缩放 · F 全屏 · H 隐藏界面</div>
+  </div>
+</div>
+<div id="err"></div>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>
