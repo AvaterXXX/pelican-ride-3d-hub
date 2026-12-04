@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PELECANUS // 好莱坞海岸狂飙 3D</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Hollywood 2.39:1 Cinemascope Letterbox Bars -->
+  <div class="letterbox-bar top" id="letterbox-top"></div>
+  <div class="letterbox-bar bottom" id="letterbox-bottom"></div>
+
+  <!-- Subtle cinematic film vignette -->
+  <div class="cinematic-vignette"></div>
+
+  <!-- Center Hollywood Event Banner (Transitions / Mode Switch / Stunts) -->
+  <div id="cinematic-banner" class="cinematic-banner">
+    <div class="banner-sub" id="banner-sub">PACIFIC COAST HIGHWAY · SECTOR 01</div>
+    <div class="banner-title" id="banner-title">PELECANUS: COASTAL ESCAPE</div>
+  </div>
+
+  <!-- Top Cinema Header Bar -->
+  <header class="hud-top" id="hud-top">
+    <div class="brand-badge">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-title">PELECANUS <span class="accent">// PACIFIC RUN</span></div>
+        <div class="brand-meta" id="scene-status">🚲 单车特技模式 · 拖动画面自由移动镜头 · 滚轮缩放</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="pill-group" title="切换电影天气与时段">
+        <button class="pill-btn active" data-atmo="sunset">🌅 黄金日落</button>
+        <button class="pill-btn" data-atmo="neon">🌃 午夜霓虹</button>
+        <button class="pill-btn" data-atmo="storm">⛈️ 雷暴追击</button>
+      </div>
+      <button class="icon-btn" id="btn-slowmo" title="子弹时间慢放 (T)">⏱ 慢动作</button>
+      <button class="icon-btn active" id="btn-letterbox" title="电影宽银幕黑边 (L)">🎬 宽银幕</button>
+      <button class="icon-btn active" id="btn-sunglasses" title="飞行员墨镜 (G)">🕶 墨镜</button>
+      <button class="icon-btn" id="btn-sound" title="开启/静音音效 (M)">🔊 音效</button>
+      <button class="icon-btn" id="btn-toggle-hud" title="纯净观影模式 (H)">👁 隐藏面板</button>
+    </div>
+  </header>
+
+  <!-- Floating button to restore HUD when hidden -->
+  <button id="btn-restore-hud" class="restore-hud-btn hidden">👁 显示控制面板 (H)</button>
+
+  <!-- Left Panel: Camera Director & Scene Options -->
+  <aside class="hud-left" id="hud-left">
+    <div class="panel-card">
+      <div class="panel-header">
+        <span>🎥 电影机位 & 镜头控制</span>
+        <button class="mini-link" id="btn-reset-cam" title="重置手动偏移 (双击画面)">回正</button>
+      </div>
+      <div class="cam-hint">左键拖拽旋转 · 滚轮缩放 · 右键升降</div>
+
+      <div id="bike-camera-list" class="cam-grid"></div>
+
+      <div id="car-camera-section" class="hidden">
+        <div class="section-label">车外电影视角</div>
+        <div id="car-ext-camera-list" class="cam-grid"></div>
+        <div class="section-label interior-label">车内沉浸视角</div>
+        <div id="car-int-camera-list" class="cam-grid"></div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <span>⚡ 演出与动态参数</span>
+      </div>
+      <div class="slider-row" id="bike-speed-row">
+        <label>骑行节奏倍率 <span id="bike-speed-val">1.0x</span></label>
+        <input type="range" id="bike-speed-slider" min="0.5" max="1.8" step="0.1" value="1.0" />
+      </div>
+      <div class="action-mini-row">
+        <button class="mini-btn" id="btn-honk">🔔 鸣铃 / 鸣叫</button>
+        <button class="mini-btn active" id="btn-shake">📳 镜头微震</button>
+        <button class="mini-btn active hidden" id="btn-highbeams">💡 激光远光</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Bottom: Telemetry Speedometer & Manual Touch Pad -->
+  <aside class="hud-right-bottom" id="hud-right-bottom">
+    <div class="telemetry-card">
+      <div class="speed-display">
+        <span class="speed-num" id="hud-speed">38</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+      <div class="telemetry-meta">
+        <div class="meta-chip" id="hud-mode-chip">BIKE · CRUISE</div>
+        <div class="meta-chip accent-chip hidden" id="hud-gear-chip">GEAR D1</div>
+      </div>
+      <div class="nitro-bar-wrap hidden" id="hud-nitro-wrap">
+        <div class="nitro-label"><span>NITRO BOOST</span><span id="hud-nitro-pct">100%</span></div>
+        <div class="nitro-track"><div class="nitro-fill" id="hud-nitro-fill"></div></div>
+      </div>
+      <div class="distance-line" id="hud-distance">PCH-1 · 0.00 KM</div>
+    </div>
+
+    <!-- On-screen interactive steering pad for manual driving (works alongside WASD) -->
+    <div class="drive-pad hidden" id="manual-drive-pad">
+      <div class="pad-title">手动接管控制 (WASD / 方向键)</div>
+      <div class="pad-row">
+        <button class="pad-key" data-key="throttle">▲ 加速 W</button>
+        <button class="pad-key nitro-key" data-key="nitro">🔥 氮气 Shift</button>
+      </div>
+      <div class="pad-row">
+        <button class="pad-key" data-key="left">◀ 左转 A</button>
+        <button class="pad-key" data-key="brake">▼ 刹车 S</button>
+        <button class="pad-key" data-key="right">▶ 右转 D</button>
+      </div>
+      <div class="pad-row">
+        <button class="pad-key wide-key" data-key="drift">💨 手刹漂移 Space</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Center Action Deck: Vehicle Switch + Bike Stunts / Car Driving Controls -->
+  <footer class="hud-bottom" id="hud-bottom">
+    <!-- Primary Hero Button: Switch between Bicycle & Supercar! -->
+    <div class="primary-switch-row">
+      <button id="btn-switch-vehicle" class="hero-switch-btn">
+        <span class="hero-icon" id="hero-switch-icon">🏎️</span>
+        <span class="hero-text" id="hero-switch-text">换开汽车 · 下车进入驾驶位</span>
+        <span class="hero-kbd">V</span>
+      </button>
+
+      <!-- Driving Mode Switcher (Visible in Car Mode) -->
+      <div id="car-drive-mode-bar" class="drive-mode-bar hidden">
+        <button class="mode-toggle-btn active" id="btn-autopilot">🤖 自动驾驶</button>
+        <button class="mode-toggle-btn" id="btn-manual">🎮 手动接管</button>
+      </div>
+    </div>
+
+    <!-- Bicycle Actions Deck -->
+    <div id="bike-action-deck" class="action-deck">
+      <button class="action-btn active" data-action="cruise"><span class="k">1</span>巡航骑行</button>
+      <button class="action-btn" data-action="sprint"><span class="k">2</span>涡轮冲刺</button>
+      <button class="action-btn" data-action="wheelie"><span class="k">3</span>单轮翘头</button>
+      <button class="action-btn" data-action="nohands"><span class="k">4</span>展翅无手</button>
+      <button class="action-btn" data-action="jump"><span class="k">5</span>空中飞跃</button>
+      <button class="action-btn" data-action="drift"><span class="k">6</span>极速甩尾</button>
+      <button class="action-btn" data-action="stoppie"><span class="k">7</span>前轮倒立</button>
+    </div>
+
+    <!-- Car Quick Perspective & Action Deck -->
+    <div id="car-quick-deck" class="action-deck hidden">
+      <button class="action-btn" data-quick-cam="car_chase">🏎️ 车尾追拍</button>
+      <button class="action-btn" data-quick-cam="car_cinematic">🎬 电影环拍</button>
+      <button class="action-btn interior-accent" data-quick-cam="car_driver_pov">🕶️ 车内主驾 POV</button>
+      <button class="action-btn interior-accent" data-quick-cam="car_cabin_cam">🎥 车内副驾特写</button>
+      <button class="action-btn" id="btn-quick-nitro">🔥 氮气加速</button>
+      <button class="action-btn" id="btn-quick-horn">📯 鸣笛闪灯</button>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
