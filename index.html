@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹈鹕骑车 + 换汽车 · 六个模型，同一道题 | 总入口</title>
+<meta name="description" content="同一道提示词交给 6 个模型（DeepSeek、MiniMax M3.1 Flash / M4、GLM-5.3 Flash / 5.4、Kimi K3.1 Pro）各自从零做一个 Three.js 3D 网页：鹈鹕骑自行车，再换开汽车。按厂商分类，点卡片直接进入试玩。">
+<meta property="og:title" content="鹈鹕骑车 + 换汽车 · 六个模型，同一道题">
+<meta property="og:description" content="6 个 AI 模型、同一道提示词、6 个独立版本的 3D 网页总入口。按厂商区分，点卡片进入试玩。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="shots/minimax-m4.jpg">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #0a0a0d;
+    --panel: #131318;
+    --panel-2: #1a1a21;
+    --ink: #f3efe6;
+    --dim: rgba(243, 239, 230, .64);
+    --faint: rgba(243, 239, 230, .38);
+    --line: rgba(255, 255, 255, .10);
+    --gold: #e9b44c;
+    --gold-soft: rgba(233, 180, 76, .16);
+    /* 厂商色：只用于区分，卡片上同时写着厂商名 */
+    --c-glm: #2fd0b8;
+    --c-minimax: #ff5d5d;
+    --c-kimi: #b79cff;
+    --c-deepseek: #6f9dff;
+    --serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 520px at 50% -140px, rgba(233, 180, 76, .13), transparent 70%),
+      radial-gradient(900px 500px at 100% 110%, rgba(47, 208, 184, .05), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+  /* 顶部 / 底部的电影遮幅 */
+  .bar { position: fixed; left: 0; right: 0; height: 10px; background: #000; z-index: 20; pointer-events: none; }
+  .bar.top { top: 0; } .bar.bot { bottom: 0; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 76px 0 30px; text-align: center; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 6vw, 68px);
+    letter-spacing: .04em; margin: 14px 0 10px; line-height: 1.15;
+  }
+  .hero h1 .plus { color: var(--gold); font-weight: 400; margin: 0 .12em; }
+  .lead { max-width: 760px; margin: 0 auto; color: var(--dim); font-size: 16px; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--faint); }
+  .facts b { color: var(--ink); font-family: var(--mono); font-weight: 600; margin-right: 4px; }
+
+  details.prompt { max-width: 820px; margin: 26px auto 0; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); }
+  details.prompt summary { cursor: pointer; padding: 12px 16px; font-size: 14px; color: var(--dim); list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.prompt summary::-webkit-details-marker { display: none; }
+  details.prompt summary::before { content: ""; width: 0; height: 0; border-left: 5px solid var(--gold); border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .2s; }
+  details.prompt[open] summary::before { transform: rotate(90deg); }
+  details.prompt blockquote { margin: 0; padding: 4px 18px 16px; color: var(--dim); font-size: 14px; border-left: none; }
+
+  /* ---------- 厂商图例 + 筛选 ---------- */
+  .filters { position: sticky; top: 10px; z-index: 15; margin: 28px 0 22px; padding: 12px 0; background: linear-gradient(var(--bg) 72%, transparent); }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .chips .label { font-size: 13px; color: var(--faint); margin-right: 4px; }
+  .chip {
+    appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: border-color .15s, background .15s, transform .15s;
+  }
+  .chip:hover { border-color: rgba(255,255,255,.28); transform: translateY(-1px); }
+  .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .chip[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--vc, #fff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc, #fff) 22%, transparent); }
+  .chip .n { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .count { margin: 0 0 16px; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+  /* ---------- 卡片 ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--vc) 55%, var(--line)); box-shadow: 0 18px 44px -22px rgba(0,0,0,.9); }
+  .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--vc); z-index: 2; }
+  .card[hidden] { display: none; }
+  .shot { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .card:hover .shot img { transform: scale(1.04); }
+  .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,13,.82) 0%, transparent 42%); pointer-events: none; }
+  .vendor {
+    position: absolute; left: 12px; top: 12px; z-index: 3;
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px;
+    color: #0a0a0d; background: var(--vc);
+  }
+  .new {
+    position: absolute; right: 12px; top: 12px; z-index: 3; font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+    padding: 4px 9px; border-radius: 6px; color: #0a0a0d; background: var(--gold); font-weight: 700;
+  }
+  .work { position: absolute; left: 14px; right: 14px; bottom: 10px; z-index: 3; font-size: 12.5px; color: rgba(243,239,230,.9); letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .body { padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .model { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: .01em; line-height: 1.25; }
+  .model small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--dim); }
+  .model small b { color: var(--vc); font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .tile b { display: block; font-family: var(--mono); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .tile span { display: block; font-size: 11.5px; color: var(--faint); margin-top: 1px; }
+  .tile.na b { color: var(--faint); font-weight: 400; }
+  .desc { margin: 0; font-size: 14px; color: var(--dim); flex: 1; }
+  .links { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: filter .15s, transform .15s; }
+  .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn.play { background: var(--gold); color: #0a0a0d; }
+  .btn.repo { border: 1px solid var(--line); color: var(--ink); padding-inline: 12px; }
+
+  /* ---------- 对比表 ---------- */
+  section.block { margin: 54px 0 0; }
+  h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 6px; letter-spacing: .04em; }
+  .sub { margin: 0 0 16px; color: var(--dim); font-size: 14px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 14px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 12px; letter-spacing: .08em; color: var(--faint); font-weight: 600; text-transform: uppercase; background: rgba(255,255,255,.02); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background .15s; }
+  tbody tr:hover { background: rgba(255,255,255,.025); }
+  tbody tr[hidden] { display: none; }
+  td.num, th.num { text-align: right; font-family: var(--mono); }
+  td.na { color: var(--faint); }
+  .tag { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vc); }
+  .tag.min { font-weight: 400; color: var(--dim); }
+  .tag.min::before { width: 6px; height: 6px; }
+  td a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted rgba(233,180,76,.5); }
+  td a:hover { border-bottom-style: solid; }
+  .notes { margin: 12px 2px 0; padding-left: 18px; color: var(--faint); font-size: 13px; }
+  .notes li { margin: 3px 0; }
+  .notes a { color: var(--dim); }
+
+  footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { color: var(--dim); }
+
+  @media (max-width: 520px) {
+    .hero { padding-top: 54px; }
+    .grid { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: repeat(3, 1fr); }
+    .tile b { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .shot img, .chip, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar top" aria-hidden="true"></div>
+<div class="bar bot" aria-hidden="true"></div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Same prompt · Six models · One pelican</div>
+  <h1>鹈鹕骑车<span class="plus">+</span>换汽车</h1>
+  <p class="lead">
+    同一道提示词，交给 6 个模型各自从零写一个 Three.js 3D 网页：一只鹈鹕骑着自行车，按一下就下车换开汽车。
+    每个版本是一个独立仓库、独立发布——下面按<strong>厂商</strong>分好类，点卡片直接进去玩。
+  </p>
+  <ul class="facts">
+    <li><b>6</b>个版本</li>
+    <li><b>4</b>家厂商</li>
+    <li><b>10-18</b>→<b>12-03</b>发布</li>
+    <li><b>0</b>外部美术素材</li>
+  </ul>
+
+  <details class="prompt">
+    <summary>六个版本共用的原始提示词</summary>
+    <blockquote>
+      你给我做一个网页 3D展示的鹈鹕骑自行车 注意镜头应该可以移动，且整体感觉要类似好莱坞大片 背景等内容你自行创造
+      功能以及自行车动作等应该有多种选项 同时应该存在骑车按钮，点击后鹈鹕从自行车上下来进入骑车驾驶位开始开汽车
+      这里应该有车内视角和车外视角多种可选 也可以自动驾驶以及人工手动接管驾驶
+    </blockquote>
+  </details>
+</header>
+
+<main class="wrap">
+  <nav class="filters" aria-label="按厂商筛选">
+    <div class="chips" role="group" aria-label="厂商筛选">
+      <span class="label">厂商</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="n">6</span>全部</button>
+      <button class="chip" type="button" data-filter="glm" style="--vc:var(--c-glm)" aria-pressed="false"><span class="dot"></span>智谱 GLM<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="minimax" style="--vc:var(--c-minimax)" aria-pressed="false"><span class="dot"></span>MiniMax<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="kimi" style="--vc:var(--c-kimi)" aria-pressed="false"><span class="dot"></span>Kimi<span class="n">1</span></button>
+      <button class="chip" type="button" data-filter="deepseek" style="--vc:var(--c-deepseek)" aria-pressed="false"><span class="dot"></span>DeepSeek<span class="n">1</span></button>
+    </div>
+  </nav>
+  <p class="count" id="count" aria-live="polite">共 6 个版本，按发布时间排序</p>
+
+  <section class="grid" id="grid" aria-label="版本列表">
+
+    <article class="card" data-vendor="deepseek" style="--vc:var(--c-deepseek)">
+      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d/" target="_blank" rel="noopener">
+        <img src="shots/deepseek.jpg" width="960" height="540" loading="lazy" alt="DeepSeek 版截图：低多边形沙漠公路，鹈鹕侧身骑车，两侧是操作面板">
+        <span class="vendor">DeepSeek</span>
+        <span class="work">PELICAN · RIDE / 鹈鹕公路</span>
+      </a>
+      <div class="body">
+        <h3 class="model">DeepSeek V4.1 Flash 1017<small>2026-10-18 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>~2 h</b><span>耗时</span></div>
+          <div class="tile na"><b>—</b><span>Token</span></div>
+          <div class="tile"><b>≈ $2.44</b><span>成本</span></div>
+        </div>
+        <p class="desc">最早的版本：单文件 Three.js，鹈鹕骑自行车、换乘敞篷跑车，可移动电影镜头、自动 / 手动驾驶、昼夜调节。</p>
+        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-vendor="minimax" style="--vc:var(--c-minimax)">
+      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/" target="_blank" rel="noopener">
+        <img src="shots/minimax-m31.jpg" width="960" height="540" loading="lazy" alt="MiniMax M3.1 Flash 版截图：黄昏针叶林公路，鹈鹕骑行，空中飘着光点">
+        <span class="vendor">MiniMax</span>
+        <span class="work">PELICAN · RIDE / 鹈鹕公路</span>
+      </a>
+      <div class="body">
+        <h3 class="model">MiniMax M3.1 Flash<small>2026-10-19 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>~3 h</b><span>耗时</span></div>
+          <div class="tile na"><b>—</b><span>Token</span></div>
+          <div class="tile na"><b>—</b><span>成本</span></div>
+        </div>
+        <p class="desc">11 秒一镜到底换车过场、两骨 IK 鹈鹕骨架、四套场景世界、完整的电影化后期管线与程序化音效。</p>
+        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-vendor="glm" style="--vc:var(--c-glm)">
+      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.3-flash/" target="_blank" rel="noopener">
+        <img src="shots/glm-53.jpg" width="960" height="540" loading="lazy" alt="GLM-5.3-Flash 版截图：追踪镜头，鹈鹕迎着落日骑行在沙漠公路上">
+        <span class="vendor">智谱 GLM</span>
+        <span class="work">PELICAN · GOLDEN HOUR / 鹈鹕骑士</span>
+      </a>
+      <div class="body">
+        <h3 class="model">GLM-5.3-Flash<small><b>ZCode</b> · 2026-10-19 发布</small></h3>
+        <div class="tiles">
+          <div class="tile na"><b>—</b><span>耗时</span></div>
+          <div class="tile na"><b>—</b><span>Token</span></div>
+          <div class="tile na"><b>—</b><span>成本</span></div>
+        </div>
+        <p class="desc">夕阳海岸公路，从一辆自行车到一台豪华轿跑；5 个骑行动作、4 种镜头，极简暗色界面。</p>
+        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.3-flash/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-vendor="kimi" style="--vc:var(--c-kimi)">
+      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/" target="_blank" rel="noopener">
+        <img src="shots/kimi.jpg" width="960" height="540" loading="lazy" alt="Kimi K3.1 Pro 版截图：片头字卡「生而会飞，偏爱骑行」，鹈鹕骑车停在一辆红跑车旁">
+        <span class="vendor">Kimi</span>
+        <span class="work">PELICAN ODYSSEY · 鹈鹕公路狂想</span>
+      </a>
+      <div class="body">
+        <h3 class="model">Kimi K3.1 Pro<small>2026-10-24 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>2h 52m</b><span>耗时</span></div>
+          <div class="tile"><b>37.07 M</b><span>Token</span></div>
+          <div class="tile"><b>≈ $9.81</b><span>成本</span></div>
+        </div>
+        <p class="desc">Kimi Code Desktop 构建。双章节结构（自在骑行 → 公路驰骋），日落 / 蓝调 / 星夜三档光线，车内第一人称，触屏虚拟方向盘。</p>
+        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-vendor="glm" style="--vc:var(--c-glm)">
+      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/" target="_blank" rel="noopener">
+        <img src="shots/glm-54.jpg" width="960" height="540" loading="lazy" alt="GLM-5.4 版截图：黄金日落海岸公路，片头字卡 PELECANUS: COASTAL ESCAPE，鹈鹕戴墨镜骑特技自行车">
+        <span class="vendor">智谱 GLM</span>
+        <span class="new">NEW</span>
+        <span class="work">PELECANUS: COASTAL ESCAPE · 好莱坞海岸狂飙</span>
+      </a>
+      <div class="body">
+        <h3 class="model">GLM-5.4<small><b>ZCode</b> · 2026-12-01 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>54m 35s</b><span>耗时</span></div>
+          <div class="tile"><b>5.78 M</b><span>Token</span></div>
+          <div class="tile"><b>48</b><span>模型请求</span></div>
+        </div>
+        <p class="desc">一条提示词、一轮对话成型。太平洋海岸公路、3 种电影氛围、7 种自行车特技、鸥翼门超跑一镜到底换车。</p>
+        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-vendor="minimax" style="--vc:var(--c-minimax)">
+      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/" target="_blank" rel="noopener">
+        <img src="shots/minimax-m4.jpg" width="960" height="540" loading="lazy" alt="MiniMax-M4 版截图：金色黄昏海岸公路，鹈鹕背影骑行，左侧导演台面板，底部是机位栏与「上车」按钮">
+        <span class="vendor">MiniMax</span>
+        <span class="new">NEW</span>
+        <span class="work">鹈鹕：公路之王 · PELICAN: KING OF THE ROAD</span>
+      </a>
+      <div class="body">
+        <h3 class="model">MiniMax-M4<small><b>MiniMax Code</b> · 2026-12-03 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>~2h 11m</b><span>有效生成</span></div>
+          <div class="tile"><b>51.10 M</b><span>Token</span></div>
+          <div class="tile"><b>317</b><span>模型请求</span></div>
+        </div>
+        <p class="desc">片头自带 "MINIMAX PICTURES"。导演模式自动切镜、13 个骑行动作、12 个机位（4 个车内）、4 个时间预设。</p>
+        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="block" id="compare">
+    <h2>六个版本对照</h2>
+    <p class="sub">「—」表示该版本发布时未记录。Token 为「输入（含缓存命中）+ 输出」的合计，口径与明细见各仓库 README。</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>模型</th><th>构建工具</th><th>发布</th>
+            <th class="num">耗时</th><th class="num">Token</th><th class="num">成本</th><th>链接</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr data-vendor="deepseek" style="--vc:var(--c-deepseek)">
+            <td>1</td><td><span class="tag">DeepSeek</span> V4.1 Flash 1017</td><td class="na">—</td><td>2026-10-18</td>
+            <td class="num">~2 h</td><td class="num na">—</td><td class="num">≈ US$2.44</td>
+            <td><a href="https://avaterxxx.github.io/pelican-ride-3d/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d" target="_blank" rel="noopener">仓库</a></td>
+          </tr>
+          <tr data-vendor="minimax" style="--vc:var(--c-minimax)">
+            <td>2</td><td><span class="tag">MiniMax</span> M3.1 Flash</td><td class="na">—</td><td>2026-10-19</td>
+            <td class="num">~3 h</td><td class="num na">—</td><td class="num na">—</td>
+            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash" target="_blank" rel="noopener">仓库</a></td>
+          </tr>
+          <tr data-vendor="glm" style="--vc:var(--c-glm)">
+            <td>3</td><td><span class="tag">智谱 GLM</span> GLM-5.3-Flash</td><td>ZCode</td><td>2026-10-19</td>
+            <td class="num na">—</td><td class="num na">—</td><td class="num na">—</td>
+            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.3-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash" target="_blank" rel="noopener">仓库</a></td>
+          </tr>
+          <tr data-vendor="kimi" style="--vc:var(--c-kimi)">
+            <td>4</td><td><span class="tag">Kimi</span> K3.1 Pro</td><td>Kimi Code Desktop</td><td>2026-10-24</td>
+            <td class="num">~2 h 52 min</td><td class="num">≈ 37.07 M</td><td class="num">≈ US$9.81</td>
+            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro" target="_blank" rel="noopener">仓库</a></td>
+          </tr>
+          <tr data-vendor="glm" style="--vc:var(--c-glm)">
+            <td>5</td><td><span class="tag">智谱 GLM</span> GLM-5.4</td><td>ZCode</td><td>2026-12-01</td>
+            <td class="num">54 min 35 s</td><td class="num">≈ 5.78 M</td><td class="num na">订阅套餐</td>
+            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4" target="_blank" rel="noopener">仓库</a></td>
+          </tr>
+          <tr data-vendor="minimax" style="--vc:var(--c-minimax)">
+            <td>6</td><td><span class="tag">MiniMax</span> MiniMax-M4</td><td>MiniMax Code</td><td>2026-12-03</td>
+            <td class="num">~2 h 11 min <span class="tag min">有效生成</span></td><td class="num">≈ 51.10 M</td><td class="num na">¥469 套餐</td>
+            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4" target="_blank" rel="noopener">仓库</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      <li>GLM-5.4 与 MiniMax-M4 的 Token、耗时取自构建会话日志逐条聚合（GLM-5.4：48 次模型请求；MiniMax-M4：317 次模型请求、4 次上下文压缩），其余四个版本取自各自仓库 README。</li>
+      <li>MiniMax-M4 的耗时为「有效生成」：5 段对话时长之和，不含等待与隔夜空闲；它的 Token 量对照 ¥469 套餐额度约等于 1.65 个正常时段 5 小时窗口（第三方实测口径，<a href="https://x.com/ProerCK/status/2128539926979588204" target="_blank" rel="noopener">参考</a>）。</li>
+      <li>成本一栏为各仓库 README 记录的等效折算；两个新版本走订阅套餐，不按量计费。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>本页只是入口，不含任何游戏代码；各作品的代码与说明见其仓库。</span>
+  <span>
+    GLM-5.4：<a href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4" target="_blank" rel="noopener">README</a> ·
+    MiniMax-M4：<a href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4" target="_blank" rel="noopener">README</a> ·
+    <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub" target="_blank" rel="noopener">本页源码</a>
+  </span>
+</footer>
+
+<script>
+  (function () {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#rows tr'));
+    var count = document.getElementById('count');
+    var names = { glm: '智谱 GLM', minimax: 'MiniMax', kimi: 'Kimi', deepseek: 'DeepSeek' };
+
+    function apply(filter) {
+      var shown = 0;
+      cards.concat(rows).forEach(function (el) {
+        var on = filter === 'all' || el.getAttribute('data-vendor') === filter;
+        el.hidden = !on;
+        if (on && el.classList.contains('card')) shown++;
+      });
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === filter));
+      });
+      count.textContent = filter === 'all'
+        ? '共 ' + shown + ' 个版本，按发布时间排序'
+        : names[filter] + '：' + shown + ' 个版本';
+    }
+
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var f = c.getAttribute('data-filter');
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
+        apply(f);
+      });
+    });
+    apply((location.hash || '').replace('#', '') in names ? location.hash.slice(1) : 'all');
+  })();
+</script>
+</body>
+</html>
