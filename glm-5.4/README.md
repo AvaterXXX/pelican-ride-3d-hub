@@ -1,9 +1,9 @@
 # PELECANUS: COASTAL ESCAPE · 好莱坞海岸狂飙（GLM-5.4 版）
 
-**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/>
-**GitHub 仓库：** <https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4>
+**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/>
+**目录（GitHub）：** <https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.4>
 
-[![PELECANUS: COASTAL ESCAPE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/)
+[![PELECANUS: COASTAL ESCAPE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/)
 
 一个**单文件、可离线运行**的 Three.js 3D 互动网页：一只戴墨镜、系红围巾的鹈鹕骑着特技公路车，
 在黄金日落的海岸高架公路上巡航，可以随时切到午夜霓虹或雷暴追击。
@@ -12,7 +12,7 @@
 
 **100% built with ZCode · GLM-5.4 · 54 min 35 s · ≈ 5.78 M tokens · 0 外部美术素材**
 
-> 本仓库是同题材作品的 **GLM-5.4 版本**，与其余五个版本同题不同模型，见文末「同一道题的六个版本」。
+> 本目录是同题材作品的 **GLM-5.4 版本**，与其余五个版本同题不同模型，见文末「同一道题的六个版本」。
 > 六个版本的总入口：<https://avaterxxx.github.io/pelican-ride-3d-hub/>
 > 所有模型、场景、材质、音效均由代码程序化生成，不含任何外部贴图或模型文件。
 
@@ -84,12 +84,12 @@ npm run build        # 产出单文件 dist/index.html
 ```
 
 把 `source/dist/index.html` 复制为仓库根目录的 `index.html` 即完成发布更新。
-已验证：从本仓库 `source/` 重新构建出的文件与 `index.html` 逐字节一致。
+已验证：从本目录 `source/` 重新构建出的文件与 `index.html` 逐字节一致。
 
 ## 文件结构
 
 ```text
-pelican-ride-3d-glm-5.4/
+glm-5.4/
 ├─ index.html         ← 部署用成品：整个网页压进一个文件（710 KB，零外部请求）
 ├─ preview.png        ← 预览图（骑行）
 ├─ preview-car.png    ← 预览图（驾驶）
@@ -116,7 +116,7 @@ pelican-ride-3d-glm-5.4/
 ```
 
 - **本地打开**：双击 `index.html` 即可，不需要服务器，也不需要联网。
-- **发布**：GitHub Pages 直接从仓库根目录发布（Pages → Source: `main` / `/`）。
+- **发布**：随总仓库 [`pelican-ride-3d-hub`](https://github.com/AvaterXXX/pelican-ride-3d-hub) 一起发布（GitHub Pages，`main` 分支根目录），线上地址为 <https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/>。
 
 ## 键盘操作
 
@@ -144,16 +144,19 @@ pelican-ride-3d-glm-5.4/
 
 ## 同一道题的六个版本
 
-| 版本 | 构建模型 | 构建工具 | 耗时 | Token | 仓库 |
-| --- | --- | --- | ---: | ---: | --- |
-| DeepSeek 版 | DeepSeek V4.1 Flash 1017 | — | ~2 h | — | [pelican-ride-3d](https://github.com/AvaterXXX/pelican-ride-3d) |
-| MiniMax 版 | MiniMax M3.1 Flash | — | ~3 h | — | [pelican-ride-3d-minimaxM3.1-flash](https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash) |
-| GLM 版 | GLM-5.3-Flash | ZCode | — | — | [pelican-ride-3d-glm-5.3-flash](https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash) |
-| Kimi 版 | Kimi K3.1 Pro | Kimi Code Desktop | ~2 h 52 min | ≈ 37.07 M | [pelican-ride-3d-kimi-k3.1-pro](https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro) |
-| **GLM 版（本仓库）** | GLM-5.4 | ZCode | 54 min 35 s | ≈ 5.78 M | [pelican-ride-3d-glm-5.4](https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4) |
-| MiniMax 版 | MiniMax-M4 | MiniMax Code | ~2 h 11 min（有效生成） | ≈ 51.10 M | [pelican-ride-3d-minimaxM4](https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4) |
+六个版本现已合并进同一个仓库 [`pelican-ride-3d-hub`](https://github.com/AvaterXXX/pelican-ride-3d-hub)，每个版本一个目录；
+总入口与完整对照表见 <https://avaterxxx.github.io/pelican-ride-3d-hub/>。
 
-Token 为「输入（含缓存命中）+ 输出」的合计；各版本的口径与明细见各自 README。
+| 版本 | 构建模型 | 构建工具 | 耗时 | Token | 进入 |
+| --- | --- | --- | ---: | ---: | --- |
+| DeepSeek 版 | DeepSeek V4.1 Flash 1017 | dsh | 38 min 38 s | ≈ 80.73 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/) |
+| MiniMax 版 | MiniMax M3.1 Flash | MiniMax Code | 58 min 51 s | ≈ 101.15 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/) |
+| GLM 版 | GLM-5.3-Flash | ZCode | 65 min 56 s | ≈ 11.06 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.3-flash/) |
+| Kimi 版 | Kimi K3.1 Pro | Kimi Code Desktop | ~2 h 52 min | ≈ 37.07 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/kimi-k3.1-pro/) |
+| GLM 版 | GLM-5.4 | ZCode | 54 min 35 s | ≈ 5.78 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/) |
+| MiniMax 版 | MiniMax-M4 | MiniMax Code | ~2 h 11 min（有效生成） | ≈ 51.10 M | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m4/) |
+
+Token 为「输入（含缓存命中）+ 输出」的合计；耗时与 Token 取自各版本的会话日志（Kimi 版取自其 README），明细见各目录的 README。
 
 ---
 

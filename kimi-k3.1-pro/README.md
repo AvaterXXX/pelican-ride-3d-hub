@@ -1,9 +1,9 @@
 # PELICAN ODYSSEY · 鹈鹕公路狂想（Kimi K3.1 Pro 版）
 
-**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/>
-**GitHub 仓库：** <https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro>
+**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-hub/kimi-k3.1-pro/>
+**目录（GitHub）：** <https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro>
 
-[![PELICAN ODYSSEY 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/)
+[![PELICAN ODYSSEY 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-hub/kimi-k3.1-pro/)
 
 一个**单文件、可离线运行**的 Three.js 3D 互动网页：一只鹈鹕骑着自行车沿着海岸公路前行，
 按下「驾车出发」后它换上一辆跑车，切换到公路驾驶章节。电影化的胶片颗粒、暗角、遮幅，
@@ -77,7 +77,7 @@
 
 | 版本 | 构建模型 | 耗时 | 成本 | 仓库 |
 | --- | --- | ---: | ---: | --- |
-| **Kimi 版（本仓库）** | Kimi K3.1 Pro | ~2 h 52 min | ~US$9.81 | [pelican-ride-3d-kimi-k3.1-pro](https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro) |
+| **Kimi 版（本仓库）** | Kimi K3.1 Pro | ~2 h 52 min | ~US$9.81 | [pelican-ride-3d-kimi-k3.1-pro](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro) |
 | MiniMax 版 | MiniMax M3.1 Flash | ~3 h | — | [pelican-ride-3d-minimaxM3.1-flash](https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash) |
 | GLM 版 | GLM-5.3-Flash | — | — | [pelican-ride-3d-glm-5.3-flash](https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash) |
 | DeepSeek 版 | DeepSeek V4.1 Flash 1017 | ~2 h | ~US$2.44 | [pelican-ride-3d](https://github.com/AvaterXXX/pelican-ride-3d) |

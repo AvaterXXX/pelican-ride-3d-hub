@@ -1,6 +1,6 @@
 # 源码（source/）
 
-这是 [鹈鹕：公路之王 · PELICAN: KING OF THE ROAD](https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/) 的可编辑源码，
+这是 [鹈鹕：公路之王 · PELICAN: KING OF THE ROAD](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m4/) 的可编辑源码，
 由 MiniMax-M4 从零生成，发布时原样收录（未做人工修改）。
 
 ## 构建

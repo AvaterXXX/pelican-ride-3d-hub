@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>鹈鹕骑车 + 换汽车 · 六个模型，同一道题 | 总入口</title>
-<meta name="description" content="同一道提示词交给 6 个模型（DeepSeek、MiniMax M3.1 Flash / M4、GLM-5.3 Flash / 5.4、Kimi K3.1 Pro）各自从零做一个 Three.js 3D 网页：鹈鹕骑自行车，再换开汽车。按厂商分类，点卡片直接进入试玩。">
+<meta name="description" content="同一道提示词交给 6 个模型（DeepSeek、MiniMax M3.1 Flash / M4、GLM-5.3 Flash / 5.4、Kimi K3.1 Pro）各自从零做一个 Three.js 3D 网页：鹈鹕骑自行车，再换开汽车。六个版本都在本仓库里，一个版本一个目录，按厂商区分，点卡片直接进入试玩。">
 <meta property="og:title" content="鹈鹕骑车 + 换汽车 · 六个模型，同一道题">
-<meta property="og:description" content="6 个 AI 模型、同一道提示词、6 个独立版本的 3D 网页总入口。按厂商区分，点卡片进入试玩。">
+<meta property="og:description" content="6 个 AI 模型、同一道提示词、6 个独立版本的 3D 网页总入口。一个仓库、一个版本一个目录，按厂商区分，点卡片进入试玩。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="shots/minimax-m4.jpg">
+<meta property="og:image" content="https://avaterxxx.github.io/pelican-ride-3d-hub/shots/minimax-m4.jpg">
 <meta name="color-scheme" content="dark">
 <style>
   :root {
@@ -60,16 +60,19 @@
     letter-spacing: .04em; margin: 14px 0 10px; line-height: 1.15;
   }
   .hero h1 .plus { color: var(--gold); font-weight: 400; margin: 0 .12em; }
-  .lead { max-width: 760px; margin: 0 auto; color: var(--dim); font-size: 16px; }
+  .lead { max-width: 780px; margin: 0 auto; color: var(--dim); font-size: 16px; }
   .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--faint); }
   .facts b { color: var(--ink); font-family: var(--mono); font-weight: 600; margin-right: 4px; }
 
   details.prompt { max-width: 820px; margin: 26px auto 0; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); }
   details.prompt summary { cursor: pointer; padding: 12px 16px; font-size: 14px; color: var(--dim); list-style: none; display: flex; align-items: center; gap: 8px; }
   details.prompt summary::-webkit-details-marker { display: none; }
-  details.prompt summary::before { content: ""; width: 0; height: 0; border-left: 5px solid var(--gold); border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .2s; }
+  details.prompt summary::before { content: ""; width: 0; height: 0; border-left: 5px solid var(--gold); border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .2s; flex: none; }
   details.prompt[open] summary::before { transform: rotate(90deg); }
-  details.prompt blockquote { margin: 0; padding: 4px 18px 16px; color: var(--dim); font-size: 14px; border-left: none; }
+  details.prompt blockquote { margin: 0; padding: 4px 18px 12px; color: var(--dim); font-size: 14px; }
+  .addenda { margin: 0; padding: 0 18px 16px 18px; font-size: 13px; color: var(--faint); }
+  .addenda li { margin: 3px 0; }
+  .addenda b { color: var(--dim); font-weight: 600; }
 
   /* ---------- 厂商图例 + 筛选 ---------- */
   .filters { position: sticky; top: 10px; z-index: 15; margin: 28px 0 22px; padding: 12px 0; background: linear-gradient(var(--bg) 72%, transparent); }
@@ -119,7 +122,6 @@
   .tile { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
   .tile b { display: block; font-family: var(--mono); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
   .tile span { display: block; font-size: 11.5px; color: var(--faint); margin-top: 1px; }
-  .tile.na b { color: var(--faint); font-weight: 400; }
   .desc { margin: 0; font-size: 14px; color: var(--dim); flex: 1; }
   .links { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: filter .15s, transform .15s; }
@@ -127,13 +129,13 @@
   .btn.play { background: var(--gold); color: #0a0a0d; }
   .btn.repo { border: 1px solid var(--line); color: var(--ink); padding-inline: 12px; }
 
-  /* ---------- 对比表 ---------- */
+  /* ---------- 对照表 / 目录 ---------- */
   section.block { margin: 54px 0 0; }
   h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 6px; letter-spacing: .04em; }
   .sub { margin: 0 0 16px; color: var(--dim); font-size: 14px; }
   .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-  table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 14px; }
-  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; min-width: 1020px; font-size: 14px; }
+  th, td { padding: 11px 9px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th { font-size: 12px; letter-spacing: .08em; color: var(--faint); font-weight: 600; text-transform: uppercase; background: rgba(255,255,255,.02); }
   tbody tr:last-child td { border-bottom: none; }
   tbody tr { transition: background .15s; }
@@ -142,13 +144,20 @@
   td.num, th.num { text-align: right; font-family: var(--mono); }
   td.na { color: var(--faint); }
   .tag { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
-  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vc); }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vc); flex: none; }
   .tag.min { font-weight: 400; color: var(--dim); }
   .tag.min::before { width: 6px; height: 6px; }
   td a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted rgba(233,180,76,.5); }
   td a:hover { border-bottom-style: solid; }
+  .track { display: inline-block; vertical-align: middle; width: 76px; height: 6px; margin-right: 8px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .track i { display: block; height: 100%; background: var(--vc); border-radius: 3px; }
+  pre.tree {
+    margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+    font-family: var(--mono); font-size: 13px; line-height: 1.75; color: var(--dim); overflow-x: auto;
+  }
+  pre.tree b { color: var(--ink); font-weight: 600; }
   .notes { margin: 12px 2px 0; padding-left: 18px; color: var(--faint); font-size: 13px; }
-  .notes li { margin: 3px 0; }
+  .notes li { margin: 4px 0; }
   .notes a { color: var(--dim); }
 
   footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
@@ -175,7 +184,7 @@
   <h1>鹈鹕骑车<span class="plus">+</span>换汽车</h1>
   <p class="lead">
     同一道提示词，交给 6 个模型各自从零写一个 Three.js 3D 网页：一只鹈鹕骑着自行车，按一下就下车换开汽车。
-    每个版本是一个独立仓库、独立发布——下面按<strong>厂商</strong>分好类，点卡片直接进去玩。
+    六个版本现在都在<strong>这一个仓库</strong>里，一个版本一个目录——下面按<strong>厂商</strong>分好类，点卡片直接进去玩。
   </p>
   <ul class="facts">
     <li><b>6</b>个版本</li>
@@ -191,6 +200,13 @@
       功能以及自行车动作等应该有多种选项 同时应该存在骑车按钮，点击后鹈鹕从自行车上下来进入骑车驾驶位开始开汽车
       这里应该有车内视角和车外视角多种可选 也可以自动驾驶以及人工手动接管驾驶
     </blockquote>
+    <ul class="addenda">
+      <li><b>GLM-5.3-Flash、MiniMax M3.1 Flash</b>：与上面完全一致。</li>
+      <li><b>DeepSeek</b>：末尾多了四项要求——手动接管应该支持 WASD 键盘按键、禁止穿模、动作要灵活、白天黑夜应该可调节。</li>
+      <li><b>GLM-5.4</b>：末尾多了「放到glm5.4目录中」。</li>
+      <li><b>MiniMax-M4</b>：末尾多了「禁止读取项目内的其他代码 你自己从头做」。</li>
+      <li><b>Kimi</b>：当时使用的提示词未记录。</li>
+    </ul>
   </details>
 </header>
 
@@ -210,43 +226,43 @@
   <section class="grid" id="grid" aria-label="版本列表">
 
     <article class="card" data-vendor="deepseek" style="--vc:var(--c-deepseek)">
-      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d/" target="_blank" rel="noopener">
+      <a class="shot" href="deepseek-v4.1-flash-1017/" target="_blank" rel="noopener">
         <img src="shots/deepseek.jpg" width="960" height="540" loading="lazy" alt="DeepSeek 版截图：低多边形沙漠公路，鹈鹕侧身骑车，两侧是操作面板">
         <span class="vendor">DeepSeek</span>
         <span class="work">PELICAN · RIDE / 鹈鹕公路</span>
       </a>
       <div class="body">
-        <h3 class="model">DeepSeek V4.1 Flash 1017<small>2026-10-18 发布</small></h3>
+        <h3 class="model">DeepSeek V4.1 Flash 1017<small><b>dsh</b> · 2026-10-18 发布</small></h3>
         <div class="tiles">
-          <div class="tile"><b>~2 h</b><span>耗时</span></div>
-          <div class="tile na"><b>—</b><span>Token</span></div>
-          <div class="tile"><b>≈ $2.44</b><span>成本</span></div>
+          <div class="tile"><b>38m 38s</b><span>构建耗时</span></div>
+          <div class="tile"><b>80.73 M</b><span>Token</span></div>
+          <div class="tile"><b>277</b><span>模型请求</span></div>
         </div>
-        <p class="desc">最早的版本：单文件 Three.js，鹈鹕骑自行车、换乘敞篷跑车，可移动电影镜头、自动 / 手动驾驶、昼夜调节。</p>
-        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d" target="_blank" rel="noopener">源码 ↗</a></div>
+        <p class="desc">最早的版本，dsh 的目标模式一轮建完。低多边形风格：单文件 Three.js，鹈鹕骑自行车、下车换乘敞篷跑车，可移动电影镜头、自动 / 手动驾驶、昼夜调节。</p>
+        <div class="links"><a class="btn play" href="deepseek-v4.1-flash-1017/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
 
     <article class="card" data-vendor="minimax" style="--vc:var(--c-minimax)">
-      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/" target="_blank" rel="noopener">
+      <a class="shot" href="minimax-m3.1-flash/" target="_blank" rel="noopener">
         <img src="shots/minimax-m31.jpg" width="960" height="540" loading="lazy" alt="MiniMax M3.1 Flash 版截图：黄昏针叶林公路，鹈鹕骑行，空中飘着光点">
         <span class="vendor">MiniMax</span>
         <span class="work">PELICAN · RIDE / 鹈鹕公路</span>
       </a>
       <div class="body">
-        <h3 class="model">MiniMax M3.1 Flash<small>2026-10-19 发布</small></h3>
+        <h3 class="model">MiniMax M3.1 Flash<small><b>MiniMax Code</b> · 2026-10-19 发布</small></h3>
         <div class="tiles">
-          <div class="tile"><b>~3 h</b><span>耗时</span></div>
-          <div class="tile na"><b>—</b><span>Token</span></div>
-          <div class="tile na"><b>—</b><span>成本</span></div>
+          <div class="tile"><b>58m 51s</b><span>构建耗时</span></div>
+          <div class="tile"><b>101.15 M</b><span>Token</span></div>
+          <div class="tile"><b>375</b><span>模型请求</span></div>
         </div>
-        <p class="desc">11 秒一镜到底换车过场、两骨 IK 鹈鹕骨架、四套场景世界、完整的电影化后期管线与程序化音效。</p>
-        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash" target="_blank" rel="noopener">源码 ↗</a></div>
+        <p class="desc">MiniMax Code 一轮建完。11 秒一镜到底换车过场、两骨 IK 鹈鹕骨架、四套场景世界、完整的电影化后期管线与程序化音效。</p>
+        <div class="links"><a class="btn play" href="minimax-m3.1-flash/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
 
     <article class="card" data-vendor="glm" style="--vc:var(--c-glm)">
-      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.3-flash/" target="_blank" rel="noopener">
+      <a class="shot" href="glm-5.3-flash/" target="_blank" rel="noopener">
         <img src="shots/glm-53.jpg" width="960" height="540" loading="lazy" alt="GLM-5.3-Flash 版截图：追踪镜头，鹈鹕迎着落日骑行在沙漠公路上">
         <span class="vendor">智谱 GLM</span>
         <span class="work">PELICAN · GOLDEN HOUR / 鹈鹕骑士</span>
@@ -254,35 +270,35 @@
       <div class="body">
         <h3 class="model">GLM-5.3-Flash<small><b>ZCode</b> · 2026-10-19 发布</small></h3>
         <div class="tiles">
-          <div class="tile na"><b>—</b><span>耗时</span></div>
-          <div class="tile na"><b>—</b><span>Token</span></div>
-          <div class="tile na"><b>—</b><span>成本</span></div>
+          <div class="tile"><b>65m 56s</b><span>构建耗时</span></div>
+          <div class="tile"><b>11.06 M</b><span>Token</span></div>
+          <div class="tile"><b>62</b><span>模型请求</span></div>
         </div>
-        <p class="desc">夕阳海岸公路，从一辆自行车到一台豪华轿跑；5 个骑行动作、4 种镜头，极简暗色界面。</p>
-        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.3-flash/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash" target="_blank" rel="noopener">源码 ↗</a></div>
+        <p class="desc">ZCode 一轮建完。夕阳海岸公路，从一辆自行车到一台豪华轿跑；5 个骑行动作、4 种镜头，极简暗色界面（three.js 走 CDN，首次打开需联网）。</p>
+        <div class="links"><a class="btn play" href="glm-5.3-flash/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.3-flash" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
 
     <article class="card" data-vendor="kimi" style="--vc:var(--c-kimi)">
-      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/" target="_blank" rel="noopener">
+      <a class="shot" href="kimi-k3.1-pro/" target="_blank" rel="noopener">
         <img src="shots/kimi.jpg" width="960" height="540" loading="lazy" alt="Kimi K3.1 Pro 版截图：片头字卡「生而会飞，偏爱骑行」，鹈鹕骑车停在一辆红跑车旁">
         <span class="vendor">Kimi</span>
         <span class="work">PELICAN ODYSSEY · 鹈鹕公路狂想</span>
       </a>
       <div class="body">
-        <h3 class="model">Kimi K3.1 Pro<small>2026-10-24 发布</small></h3>
+        <h3 class="model">Kimi K3.1 Pro<small><b>Kimi Code Desktop</b> · 2026-10-24 发布</small></h3>
         <div class="tiles">
-          <div class="tile"><b>2h 52m</b><span>耗时</span></div>
+          <div class="tile"><b>2h 52m</b><span>构建耗时</span></div>
           <div class="tile"><b>37.07 M</b><span>Token</span></div>
-          <div class="tile"><b>≈ $9.81</b><span>成本</span></div>
+          <div class="tile"><b>210</b><span>模型请求</span></div>
         </div>
         <p class="desc">Kimi Code Desktop 构建。双章节结构（自在骑行 → 公路驰骋），日落 / 蓝调 / 星夜三档光线，车内第一人称，触屏虚拟方向盘。</p>
-        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro" target="_blank" rel="noopener">源码 ↗</a></div>
+        <div class="links"><a class="btn play" href="kimi-k3.1-pro/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
 
     <article class="card" data-vendor="glm" style="--vc:var(--c-glm)">
-      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/" target="_blank" rel="noopener">
+      <a class="shot" href="glm-5.4/" target="_blank" rel="noopener">
         <img src="shots/glm-54.jpg" width="960" height="540" loading="lazy" alt="GLM-5.4 版截图：黄金日落海岸公路，片头字卡 PELECANUS: COASTAL ESCAPE，鹈鹕戴墨镜骑特技自行车">
         <span class="vendor">智谱 GLM</span>
         <span class="new">NEW</span>
@@ -291,17 +307,17 @@
       <div class="body">
         <h3 class="model">GLM-5.4<small><b>ZCode</b> · 2026-12-01 发布</small></h3>
         <div class="tiles">
-          <div class="tile"><b>54m 35s</b><span>耗时</span></div>
+          <div class="tile"><b>54m 35s</b><span>构建耗时</span></div>
           <div class="tile"><b>5.78 M</b><span>Token</span></div>
           <div class="tile"><b>48</b><span>模型请求</span></div>
         </div>
-        <p class="desc">一条提示词、一轮对话成型。太平洋海岸公路、3 种电影氛围、7 种自行车特技、鸥翼门超跑一镜到底换车。</p>
-        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4" target="_blank" rel="noopener">源码 ↗</a></div>
+        <p class="desc">ZCode 一条提示词、一轮对话成型。太平洋海岸公路、3 种电影氛围、7 种自行车特技、鸥翼门超跑一镜到底换车。</p>
+        <div class="links"><a class="btn play" href="glm-5.4/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.4" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
 
     <article class="card" data-vendor="minimax" style="--vc:var(--c-minimax)">
-      <a class="shot" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/" target="_blank" rel="noopener">
+      <a class="shot" href="minimax-m4/" target="_blank" rel="noopener">
         <img src="shots/minimax-m4.jpg" width="960" height="540" loading="lazy" alt="MiniMax-M4 版截图：金色黄昏海岸公路，鹈鹕背影骑行，左侧导演台面板，底部是机位栏与「上车」按钮">
         <span class="vendor">MiniMax</span>
         <span class="new">NEW</span>
@@ -314,8 +330,8 @@
           <div class="tile"><b>51.10 M</b><span>Token</span></div>
           <div class="tile"><b>317</b><span>模型请求</span></div>
         </div>
-        <p class="desc">片头自带 "MINIMAX PICTURES"。导演模式自动切镜、13 个骑行动作、12 个机位（4 个车内）、4 个时间预设。</p>
-        <div class="links"><a class="btn play" href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4" target="_blank" rel="noopener">源码 ↗</a></div>
+        <p class="desc">MiniMax Code。片头自带 "MINIMAX PICTURES"，导演模式自动切镜、13 个骑行动作、12 个机位（4 个车内）、4 个时间预设。</p>
+        <div class="links"><a class="btn play" href="minimax-m4/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m4" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
 
@@ -323,63 +339,89 @@
 
   <section class="block" id="compare">
     <h2>六个版本对照</h2>
-    <p class="sub">「—」表示该版本发布时未记录。Token 为「输入（含缓存命中）+ 输出」的合计，口径与明细见各仓库 README。</p>
+    <p class="sub">耗时、Token、模型请求、工具调用四栏取自各版本构建会话的日志（Kimi 版取自其 README）。Token 为「输入（含缓存命中）+ 输出」的合计。</p>
     <div class="tablewrap">
       <table>
         <thead>
           <tr>
             <th>#</th><th>模型</th><th>构建工具</th><th>发布</th>
-            <th class="num">耗时</th><th class="num">Token</th><th class="num">成本</th><th>链接</th>
+            <th class="num">耗时</th><th class="num">Token</th>
+            <th class="num">模型请求</th><th class="num">工具调用</th><th class="num">成本</th><th>链接</th>
           </tr>
         </thead>
         <tbody id="rows">
           <tr data-vendor="deepseek" style="--vc:var(--c-deepseek)">
-            <td>1</td><td><span class="tag">DeepSeek</span> V4.1 Flash 1017</td><td class="na">—</td><td>2026-10-18</td>
-            <td class="num">~2 h</td><td class="num na">—</td><td class="num">≈ US$2.44</td>
-            <td><a href="https://avaterxxx.github.io/pelican-ride-3d/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d" target="_blank" rel="noopener">仓库</a></td>
+            <td>1</td><td><span class="tag">DeepSeek</span> V4.1 Flash 1017</td><td>dsh</td><td>2026-10-18</td>
+            <td class="num">38m 38s <span class="tag min" title="见下方说明">※</span></td>
+            <td class="num"><span class="track"><i style="width:79.8%"></i></span>80.73 M</td>
+            <td class="num">277</td><td class="num">401</td><td class="num">≈ US$2.44 <span class="tag min" title="README 记录值">※</span></td>
+            <td><a href="deepseek-v4.1-flash-1017/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="minimax" style="--vc:var(--c-minimax)">
-            <td>2</td><td><span class="tag">MiniMax</span> M3.1 Flash</td><td class="na">—</td><td>2026-10-19</td>
-            <td class="num">~3 h</td><td class="num na">—</td><td class="num na">—</td>
-            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash" target="_blank" rel="noopener">仓库</a></td>
+            <td>2</td><td><span class="tag">MiniMax</span> M3.1 Flash</td><td>MiniMax Code</td><td>2026-10-19</td>
+            <td class="num">58m 51s <span class="tag min" title="见下方说明">※</span></td>
+            <td class="num"><span class="track"><i style="width:100%"></i></span>101.15 M</td>
+            <td class="num">375</td><td class="num">376</td><td class="num na">—</td>
+            <td><a href="minimax-m3.1-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="glm" style="--vc:var(--c-glm)">
             <td>3</td><td><span class="tag">智谱 GLM</span> GLM-5.3-Flash</td><td>ZCode</td><td>2026-10-19</td>
-            <td class="num na">—</td><td class="num na">—</td><td class="num na">—</td>
-            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.3-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.3-flash" target="_blank" rel="noopener">仓库</a></td>
+            <td class="num">65m 56s</td>
+            <td class="num"><span class="track"><i style="width:10.9%"></i></span>11.06 M</td>
+            <td class="num">62</td><td class="num">76</td><td class="num na">—</td>
+            <td><a href="glm-5.3-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.3-flash" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="kimi" style="--vc:var(--c-kimi)">
             <td>4</td><td><span class="tag">Kimi</span> K3.1 Pro</td><td>Kimi Code Desktop</td><td>2026-10-24</td>
-            <td class="num">~2 h 52 min</td><td class="num">≈ 37.07 M</td><td class="num">≈ US$9.81</td>
-            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-kimi-k3.1-pro/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-kimi-k3.1-pro" target="_blank" rel="noopener">仓库</a></td>
+            <td class="num">~2h 52m</td>
+            <td class="num"><span class="track"><i style="width:36.6%"></i></span>37.07 M</td>
+            <td class="num">210</td><td class="num">258</td><td class="num">≈ US$9.81 <span class="tag min" title="README 记录值">※</span></td>
+            <td><a href="kimi-k3.1-pro/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="glm" style="--vc:var(--c-glm)">
             <td>5</td><td><span class="tag">智谱 GLM</span> GLM-5.4</td><td>ZCode</td><td>2026-12-01</td>
-            <td class="num">54 min 35 s</td><td class="num">≈ 5.78 M</td><td class="num na">订阅套餐</td>
-            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4" target="_blank" rel="noopener">仓库</a></td>
+            <td class="num">54m 35s</td>
+            <td class="num"><span class="track"><i style="width:5.7%"></i></span>5.78 M</td>
+            <td class="num">48</td><td class="num">77</td><td class="num na">订阅套餐</td>
+            <td><a href="glm-5.4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.4" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="minimax" style="--vc:var(--c-minimax)">
             <td>6</td><td><span class="tag">MiniMax</span> MiniMax-M4</td><td>MiniMax Code</td><td>2026-12-03</td>
-            <td class="num">~2 h 11 min <span class="tag min">有效生成</span></td><td class="num">≈ 51.10 M</td><td class="num na">¥469 套餐</td>
-            <td><a href="https://avaterxxx.github.io/pelican-ride-3d-minimaxM4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4" target="_blank" rel="noopener">仓库</a></td>
+            <td class="num">~2h 11m <span class="tag min">有效生成</span></td>
+            <td class="num"><span class="track"><i style="width:50.5%"></i></span>51.10 M</td>
+            <td class="num">317</td><td class="num">391</td><td class="num na">¥469 套餐</td>
+            <td><a href="minimax-m4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m4" target="_blank" rel="noopener">目录</a></td>
           </tr>
         </tbody>
       </table>
     </div>
     <ul class="notes">
-      <li>GLM-5.4 与 MiniMax-M4 的 Token、耗时取自构建会话日志逐条聚合（GLM-5.4：48 次模型请求；MiniMax-M4：317 次模型请求、4 次上下文压缩），其余四个版本取自各自仓库 README。</li>
-      <li>MiniMax-M4 的耗时为「有效生成」：5 段对话时长之和，不含等待与隔夜空闲；它的 Token 量对照 ¥469 套餐额度约等于 1.65 个正常时段 5 小时窗口（第三方实测口径，<a href="https://x.com/ProerCK/status/2128539926979588204" target="_blank" rel="noopener">参考</a>）。</li>
-      <li>成本一栏为各仓库 README 记录的等效折算；两个新版本走订阅套餐，不按量计费。</li>
+      <li>「耗时」是从提示词发出到成品交付的那一轮对话的时长；MiniMax-M4 除外，它是 5 段对话时长之和（不含等待与隔夜空闲）。</li>
+      <li><b>※</b> DeepSeek 版与 MiniMax M3.1 Flash 版的 README 里自述的耗时是「约 2 h」「约 3 小时」，那是当时的估算；日志里建完成品分别只用了 38 分 38 秒和 58 分 51 秒，这里以日志为准。这两个会话之后还有清理文件、发布等对话：整段会话合计 133.70 M 和 121.21 M tokens，表中只计建成品的那一轮。</li>
+      <li>成本一栏取自各仓库 README 记录的等效折算；GLM-5.4 与 MiniMax-M4 走订阅套餐，不按量计费。</li>
+      <li>MiniMax-M4 的 Token 量对照 ¥469 套餐额度，约等于 1.65 个正常时段 5 小时窗口（第三方实测口径，<a href="https://x.com/ProerCK/status/2128539926979588204" target="_blank" rel="noopener">参考</a>）。</li>
+      <li>各版本的口径、时间线与明细见其目录下的 README。</li>
     </ul>
+  </section>
+
+  <section class="block" id="layout">
+    <h2>目录结构</h2>
+    <p class="sub">六个版本都在本仓库里，一个版本一个目录；每个目录里有 index.html（单文件成品）、source/（源码）、preview.png 和该版本的 README。</p>
+<pre class="tree">pelican-ride-3d-hub/
+├─ <b>index.html</b>                      ← 本页（进入页）
+├─ <b>deepseek-v4.1-flash-1017/</b>       ← DeepSeek V4.1 Flash 1017 · dsh
+├─ <b>minimax-m3.1-flash/</b>             ← MiniMax M3.1 Flash · MiniMax Code
+├─ <b>glm-5.3-flash/</b>                  ← GLM-5.3-Flash · ZCode
+├─ <b>kimi-k3.1-pro/</b>                  ← Kimi K3.1 Pro · Kimi Code Desktop
+├─ <b>glm-5.4/</b>                        ← GLM-5.4 · ZCode
+└─ <b>minimax-m4/</b>                     ← MiniMax-M4 · MiniMax Code</pre>
   </section>
 </main>
 
 <footer class="wrap">
-  <span>本页只是入口，不含任何游戏代码；各作品的代码与说明见其仓库。</span>
+  <span>进入页本身不含任何游戏代码；六个版本的完整内容都在本仓库的各自目录里。</span>
   <span>
-    GLM-5.4：<a href="https://github.com/AvaterXXX/pelican-ride-3d-glm-5.4" target="_blank" rel="noopener">README</a> ·
-    MiniMax-M4：<a href="https://github.com/AvaterXXX/pelican-ride-3d-minimaxM4" target="_blank" rel="noopener">README</a> ·
-    <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub" target="_blank" rel="noopener">本页源码</a>
+    <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub" target="_blank" rel="noopener">本页与全部版本的源码</a>
   </span>
 </footer>
 
@@ -413,7 +455,8 @@
         apply(f);
       });
     });
-    apply((location.hash || '').replace('#', '') in names ? location.hash.slice(1) : 'all');
+    var initial = (location.hash || '').slice(1);
+    apply(Object.prototype.hasOwnProperty.call(names, initial) ? initial : 'all');
   })();
 </script>
 </body>

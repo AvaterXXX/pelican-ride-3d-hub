@@ -1,9 +1,9 @@
 # PELICAN · RIDE / 鹈鹕公路（MiniMax M3.1 Flash 版）
 
-**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/>
-**GitHub 仓库：** <https://github.com/AvaterXXX/pelican-ride-3d-minimaxM3.1-flash>
+**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/>
+**目录（GitHub）：** <https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash>
 
-[![PELICAN · RIDE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/)
+[![PELICAN · RIDE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/)
 
 一个**单文件、可离线运行**的 Three.js 3D 互动网页：鹈鹕骑自行车沿公路疾驰，
 按下「骑车出发」后它会自己跳下车、走到停在路边的跑车旁、拉开车门坐进驾驶位开始飙车。
@@ -111,4 +111,4 @@ npm run build        # 产出单文件 ../index.html
 | `?hud=0` | 隐藏全部界面（纯净画面，适合录屏） |
 | `?debug=1` | 显示调试信息面板 |
 
-例：<https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/?auto=1&ride=1&scene=desert&cam=cockpit>
+例：<https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/?auto=1&ride=1&scene=desert&cam=cockpit>

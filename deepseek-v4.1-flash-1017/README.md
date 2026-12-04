@@ -1,9 +1,9 @@
 # PELICAN · RIDE / 鹈鹕公路
 
-**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d/>
-**GitHub 仓库：** <https://github.com/AvaterXXX/pelican-ride-3d>
+**在线试玩：** <https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/>
+**目录（GitHub）：** <https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017>
 
-[![PELICAN · RIDE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d/)
+[![PELICAN · RIDE 在线预览](preview.png)](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1017/)
 
 一个单文件、可离线运行的 Three.js 3D 互动网页：鹈鹕骑自行车、换乘敞篷跑车，并支持可移动电影镜头、自动/手动驾驶以及昼夜调节。
 

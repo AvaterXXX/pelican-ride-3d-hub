@@ -1,6 +1,6 @@
 # 源码（source/）
 
-这是 [PELICAN · RIDE](https://avaterxxx.github.io/pelican-ride-3d-minimaxM3.1-flash/) 的可编辑源码。
+这是 [PELICAN · RIDE](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m3.1-flash/) 的可编辑源码。
 
 ## 构建
 

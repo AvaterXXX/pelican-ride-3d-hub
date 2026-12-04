@@ -1,6 +1,6 @@
 # 源码（source/）
 
-这是 [PELECANUS: COASTAL ESCAPE](https://avaterxxx.github.io/pelican-ride-3d-glm-5.4/) 的可编辑源码，
+这是 [PELECANUS: COASTAL ESCAPE](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/) 的可编辑源码，
 由 GLM-5.4（ZCode）从零生成，发布时原样收录（未做人工修改）。
 
 ## 构建
