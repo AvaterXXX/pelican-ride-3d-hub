@@ -1,0 +1,14 @@
+{
+  "name": "pelican-cinema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "鹈鹕骑车 · 好莱坞大片式 3D 网页展示",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
