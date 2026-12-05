@@ -1,0 +1,15 @@
+{
+  "name": "pelican-golden-hour",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild js/main.js --bundle --format=iife --target=es2020 --sourcemap --outfile=dist/app.js",
+    "test": "node tests/frame.test.mjs && node tests/drive.test.mjs && node tests/mount.test.mjs && node tests/road.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

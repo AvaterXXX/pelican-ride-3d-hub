@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>鹈鹕骑车 + 换汽车 · 六个模型，同一道题 | 总入口</title>
-<meta name="description" content="同一道提示词交给 6 个模型（DeepSeek、MiniMax M3.1 Flash / M4、GLM-5.3 Flash / 5.4、Kimi K3.1 Pro）各自从零做一个 Three.js 3D 网页：鹈鹕骑自行车，再换开汽车。六个版本都在本仓库里，一个版本一个目录，按厂商区分，点卡片直接进入试玩。">
-<meta property="og:title" content="鹈鹕骑车 + 换汽车 · 六个模型，同一道题">
-<meta property="og:description" content="6 个 AI 模型、同一道提示词、6 个独立版本的 3D 网页总入口。一个仓库、一个版本一个目录，按厂商区分，点卡片进入试玩。">
+<title>鹈鹕骑车 + 换汽车 · 七个模型，同一道题 | 总入口</title>
+<meta name="description" content="同一道提示词交给 7 个模型（DeepSeek、MiniMax M3.1 Flash / M4、GLM-5.3 Flash / 5.4、Kimi K3.1 Pro、Grok4.7 fast Xhigh思考）各自从零做一个 Three.js 3D 网页：鹈鹕骑自行车，再换开汽车。七个版本都在本仓库里，一个版本一个目录，按厂商区分，点卡片直接进入试玩。">
+<meta property="og:title" content="鹈鹕骑车 + 换汽车 · 七个模型，同一道题">
+<meta property="og:description" content="7 个 AI 模型、同一道提示词、7 个独立版本的 3D 网页总入口。一个仓库、一个版本一个目录，按厂商区分，点卡片进入试玩。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://avaterxxx.github.io/pelican-ride-3d-hub/shots/minimax-m4.jpg">
 <meta name="color-scheme" content="dark">
@@ -26,6 +26,7 @@
     --c-minimax: #ff5d5d;
     --c-kimi: #b79cff;
     --c-deepseek: #6f9dff;
+    --c-xai: #f08a3c;
     --serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", serif;
     --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -169,21 +170,21 @@
 <div class="bar bot" aria-hidden="true"></div>
 
 <header class="hero wrap">
-  <div class="eyebrow">Same prompt · Six models · One pelican</div>
+  <div class="eyebrow">Same prompt · Seven models · One pelican</div>
   <h1>鹈鹕骑车<span class="plus">+</span>换汽车</h1>
   <p class="lead">
-    同一道提示词，交给 6 个模型各自从零写一个 Three.js 3D 网页：一只鹈鹕骑着自行车，按一下就下车换开汽车。
-    六个版本现在都在<strong>这一个仓库</strong>里，一个版本一个目录——下面按<strong>厂商</strong>分好类，点卡片直接进去玩。
+    同一道提示词，交给 7 个模型各自从零写一个 Three.js 3D 网页：一只鹈鹕骑着自行车，按一下就下车换开汽车。
+    七个版本现在都在<strong>这一个仓库</strong>里，一个版本一个目录——下面按<strong>厂商</strong>分好类，点卡片直接进去玩。
   </p>
   <ul class="facts">
-    <li><b>6</b>个版本</li>
-    <li><b>4</b>家厂商</li>
-    <li><b>10-18</b>→<b>12-03</b>发布</li>
+    <li><b>7</b>个版本</li>
+    <li><b>5</b>家厂商</li>
+    <li><b>10-18</b>→<b>12-05</b>发布</li>
     <li><b>0</b>外部美术素材</li>
   </ul>
 
   <details class="prompt">
-    <summary>六个版本共用的原始提示词</summary>
+    <summary>七个版本共用的原始提示词</summary>
     <blockquote>
       你给我做一个网页 3D展示的鹈鹕骑自行车 注意镜头应该可以移动，且整体感觉要类似好莱坞大片 背景等内容你自行创造
       功能以及自行车动作等应该有多种选项 同时应该存在骑车按钮，点击后鹈鹕从自行车上下来进入骑车驾驶位开始开汽车
@@ -196,14 +197,15 @@
   <nav class="filters" aria-label="按厂商筛选">
     <div class="chips" role="group" aria-label="厂商筛选">
       <span class="label">厂商</span>
-      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="n">6</span>全部</button>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="n">7</span>全部</button>
       <button class="chip" type="button" data-filter="glm" style="--vc:var(--c-glm)" aria-pressed="false"><span class="dot"></span>智谱 GLM<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="minimax" style="--vc:var(--c-minimax)" aria-pressed="false"><span class="dot"></span>MiniMax<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="kimi" style="--vc:var(--c-kimi)" aria-pressed="false"><span class="dot"></span>Kimi<span class="n">1</span></button>
       <button class="chip" type="button" data-filter="deepseek" style="--vc:var(--c-deepseek)" aria-pressed="false"><span class="dot"></span>DeepSeek<span class="n">1</span></button>
+      <button class="chip" type="button" data-filter="xai" style="--vc:var(--c-xai)" aria-pressed="false"><span class="dot"></span>xAI<span class="n">1</span></button>
     </div>
   </nav>
-  <p class="count" id="count" aria-live="polite">共 6 个版本，按发布时间排序</p>
+  <p class="count" id="count" aria-live="polite">共 7 个版本，按发布时间排序</p>
 
   <section class="grid" id="grid" aria-label="版本列表">
 
@@ -283,7 +285,6 @@
       <a class="shot" href="glm-5.4/" target="_blank" rel="noopener">
         <img src="shots/glm-54.jpg" width="960" height="540" loading="lazy" alt="GLM-5.4 版截图：黄金日落海岸公路，片头字卡 PELECANUS: COASTAL ESCAPE，鹈鹕戴墨镜骑特技自行车">
         <span class="vendor">智谱 GLM</span>
-        <span class="new">NEW</span>
         <span class="work">PELECANUS: COASTAL ESCAPE · 好莱坞海岸狂飙</span>
       </a>
       <div class="body">
@@ -302,7 +303,6 @@
       <a class="shot" href="minimax-m4/" target="_blank" rel="noopener">
         <img src="shots/minimax-m4.jpg" width="960" height="540" loading="lazy" alt="MiniMax-M4 版截图：金色黄昏海岸公路，鹈鹕背影骑行，左侧导演台面板，底部是机位栏与「上车」按钮">
         <span class="vendor">MiniMax</span>
-        <span class="new">NEW</span>
         <span class="work">鹈鹕：公路之王 · PELICAN: KING OF THE ROAD</span>
       </a>
       <div class="body">
@@ -317,10 +317,29 @@
       </div>
     </article>
 
+    <article class="card" data-vendor="xai" style="--vc:var(--c-xai)">
+      <a class="shot" href="grok-4.7-fast-xhigh/" target="_blank" rel="noopener">
+        <img src="shots/grok-47.jpg" width="960" height="540" loading="lazy" alt="Grok4.7 版截图：黄金时刻的金湾公路，电影遮幅，橄榄色海岸山坡之间一只鹈鹕在骑行">
+        <span class="vendor">xAI</span>
+        <span class="new">NEW</span>
+        <span class="work">鹈鹕：黄金时刻 · A GOLDEN HOUR PICTURE</span>
+      </a>
+      <div class="body">
+        <h3 class="model">Grok4.7 fast Xhigh思考<small><b>Grok Build</b> · 2026-12-05 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>7 镜头</b><span>车内 / 车外</span></div>
+          <div class="tile"><b>7 动作</b><span>自行车</span></div>
+          <div class="tile"><b>自动</b><span>可手动接管</span></div>
+        </div>
+        <p class="desc">Grok Build。金湾公路的日落短片：沿路巡航、自由骑行、冲刺、翘头、跳跃、漂移、急刹和转体。点「下车驾车」后车子驶来，鹈鹕走进驾驶位开始自动驾驶，也可以 WASD 接管。</p>
+        <div class="links"><a class="btn play" href="grok-4.7-fast-xhigh/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7-fast-xhigh" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
   </section>
 
   <section class="block" id="compare">
-    <h2>六个版本对照</h2>
+    <h2>七个版本对照</h2>
     <p class="sub">Token、模型请求、工具调用三栏取自各版本构建会话的日志（Kimi 版取自其 README）。Token 为「输入（含缓存命中）+ 输出」的合计。</p>
     <div class="tablewrap">
       <table>
@@ -374,6 +393,13 @@
             <td class="num">317</td><td class="num">391</td><td class="num na">¥469 套餐</td>
             <td><a href="minimax-m4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m4" target="_blank" rel="noopener">目录</a></td>
           </tr>
+          <tr data-vendor="xai" style="--vc:var(--c-xai)">
+            <td>7</td><td><span class="tag">xAI</span> Grok4.7 fast Xhigh思考</td><td>Grok Build</td><td>2026-12-05</td>
+            <td class="num na">—</td>
+            <td class="num na">—</td>
+            <td class="num na">—</td><td class="num na">—</td><td class="num na">—</td>
+            <td><a href="grok-4.7-fast-xhigh/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7-fast-xhigh" target="_blank" rel="noopener">目录</a></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -392,7 +418,7 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
     var rows = Array.prototype.slice.call(document.querySelectorAll('#rows tr'));
     var count = document.getElementById('count');
-    var names = { glm: '智谱 GLM', minimax: 'MiniMax', kimi: 'Kimi', deepseek: 'DeepSeek' };
+    var names = { glm: '智谱 GLM', minimax: 'MiniMax', kimi: 'Kimi', deepseek: 'DeepSeek', xai: 'xAI' };
 
     function apply(filter) {
       var shown = 0;

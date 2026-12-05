@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鹈鹕：黄金时刻</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div class="letterbox top"></div>
+  <div class="letterbox bottom"></div>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)"/>
+  </svg>
+  <div class="vignette"></div>
+  <div class="titlecard">
+    <div class="studio">金湾影业</div>
+    <h1>鹈鹕：黄金时刻</h1>
+    <p>A GOLDEN HOUR PICTURE</p>
+  </div>
+  <button type="button" id="panelToggle" class="panel-toggle">菜单</button>
+  <aside class="panel" id="panel">
+    <p class="kicker">金湾影业</p>
+    <h2>鹈鹕：黄金时刻</h2>
+    <p id="status">单车 · 沿路巡航 · 跟拍</p>
+    <div class="group-label">自行车</div>
+    <div class="row">
+      <button type="button" data-bike="path" data-trick="cruise">沿路巡航</button>
+      <button type="button" data-bike="manual" data-trick="cruise">自由骑行</button>
+      <button type="button" data-trick="sprint">冲刺</button>
+      <button type="button" data-trick="wheelie">翘头</button>
+      <button type="button" data-trick="jump">跳跃</button>
+      <button type="button" data-trick="drift">漂移</button>
+      <button type="button" data-trick="brake">急刹</button>
+      <button type="button" data-trick="spin">转体</button>
+    </div>
+    <div class="group-label">换驾</div>
+    <button type="button" id="cta" class="cta">下车驾车</button>
+    <div class="group-label">汽车</div>
+    <div class="row">
+      <button type="button" data-car="auto">自动驾驶</button>
+      <button type="button" data-car="manual">手动接管</button>
+      <button type="button" id="horn">鸣笛</button>
+    </div>
+    <div class="group-label">镜头</div>
+    <div class="row">
+      <button type="button" data-cam="follow">跟拍</button>
+      <button type="button" data-cam="side">侧面</button>
+      <button type="button" data-cam="aerial">航拍</button>
+      <button type="button" data-cam="free">自由</button>
+      <button type="button" data-cam="hood">车头</button>
+      <button type="button" data-cam="interior">车内驾驶</button>
+      <button type="button" data-cam="passenger">看驾驶员</button>
+    </div>
+    <div class="group-label">天气</div>
+    <div class="row">
+      <button type="button" data-weather="gold" class="active">黄金时刻</button>
+      <button type="button" data-weather="storm">暴雨追逐</button>
+      <button type="button" id="slow">慢动作</button>
+      <button type="button" id="mute">声音开</button>
+    </div>
+    <p class="hint">拖拽画面转动镜头，滚轮推拉。自由骑行或手动驾驶时用 WASD / 方向键，空格手刹。F 上车或回单车，V 切换镜头，H 隐藏界面，B 鸣笛。</p>
+  </aside>
+  <canvas id="map" class="minimap" width="180" height="180"></canvas>
+  <div class="speedo">
+    <strong id="speed">0</strong>
+    <span>KM/H</span>
+    <em id="gear">BIKE</em>
+  </div>
+  <div class="touch" aria-label="驾驶">
+    <button type="button" data-hold="left">左转</button>
+    <button type="button" data-hold="throttle">油门</button>
+    <button type="button" data-hold="brake">刹车</button>
+    <button type="button" data-hold="right">右转</button>
+    <button type="button" data-hold="handbrake">手刹</button>
+  </div>
+  <div id="subtitle" class="subtitle"></div>
+  <div id="selftest" class="selftest" hidden></div>
+  <script src="dist/app.js"></script>
+</body>
+</html>
