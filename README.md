@@ -15,7 +15,7 @@
 | 4 | Kimi K3.1 Pro | Kimi | Kimi Code Desktop | 2026-10-24 | ~2 h 52 min | ≈ 37.07 M | 210 | ≈ US$9.81 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/kimi-k3.1-pro/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro) |
 | 5 | GLM-5.4 | 智谱 GLM | ZCode | 2026-12-01 | 54 min 35 s | ≈ 5.78 M | 48 | 订阅套餐 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/glm-5.4/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.4) |
 | 6 | MiniMax-M4 | MiniMax | MiniMax Code | 2026-12-03 | ~2 h 11 min（有效生成） | ≈ 51.10 M | 317 | ¥469 套餐 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/minimax-m4/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m4) |
-| 7 | Grok4.7 fast Xhigh思考 | xAI | Grok Build | 2026-12-05 | — | — | — | — | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/grok-4.7-fast-xhigh/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7-fast-xhigh) |
+| 7 | Grok4.7 fast Xhigh思考 | xAI | Grok Build | 2026-12-05 | 46 min 14 s | ≈ 23.05 M | 164 | ≥ US$4.82 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/grok-4.7-fast-xhigh/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7-fast-xhigh) |
 
 ## 目录结构
 
