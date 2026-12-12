@@ -1,0 +1,64 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--hot:#ff712e;--pad:clamp(24px,3.4vw,70px)}
+body{background:#29475a;color:white;margin:0;font:14px Arial,"Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+#film,.shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#film:active{cursor:grabbing}
+.shade{pointer-events:none;background:linear-gradient(180deg,#06182759,transparent 22%,transparent 70%,#070d169e),radial-gradient(ellipse at center,transparent 64%,#071b261a)}
+header,footer{position:fixed;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:4vh}footer{bottom:5vh;align-items:flex-end}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;pointer-events:auto;transition:background .2s,transform .2s,color .2s;white-space:nowrap;touch-action:manipulation}
+button:active{transform:scale(.94)}button:focus-visible{outline:2px solid #ffd28a}button:disabled{opacity:.45;cursor:default}
+svg{flex-shrink:0}
+.brand,#utilities,.odo,#dock,.meter>div:first-child{display:flex;align-items:center}
+.brand{gap:12px;filter:drop-shadow(0 2px 8px #15314544)}
+.brand b{font-size:27px;font-style:italic;letter-spacing:1.5px;font-weight:1000;line-height:1.22}
+small{display:block;font:bold 10px Arial;letter-spacing:2.3px;margin-top:3px}
+#utilities{gap:12px}
+.glass,#utilities button,#touch button,#notice{background:rgba(16,24,30,.74);border:1px solid #ffffff35;backdrop-filter:blur(20px);box-shadow:0 6px 26px #11192826}
+#utilities button,#touch button{width:44px;height:44px;border-radius:50%;background:#10242f77}
+#utilities button:hover,#lens:hover,#views button:hover,#touch button:active{background:#38454fcc}
+.meter{width:145px;text-shadow:0 2px 10px #0005;pointer-events:none}
+.meter>div:first-child{align-items:baseline;gap:12px}
+strong{font:italic 900 62px/.95 Arial,sans-serif;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+i{font:bold italic 14px Arial;letter-spacing:1px}
+.odo{justify-content:space-between;letter-spacing:1px;font-size:11px;font-weight:600;color:#f9fafb}
+.gauge{transform:skew(-18deg);margin:9px 1px;height:7px;background:#fff5;mask:repeating-linear-gradient(90deg,black 0 5px,transparent 5px 7px)}
+#fill{height:100%;background:var(--hot);width:50%}
+#dock{pointer-events:auto;gap:4px;padding:8px;border-radius:24px;position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:#111a22d6}
+#dock button{flex-direction:column;gap:5px;font-weight:bold;font-size:13px;width:74px;height:64px;border-radius:16px;letter-spacing:.6px}
+#dock button:hover,#dock .on,#views .on{background:#ffffff18}
+#dock .on,#views .on{color:#ff965c}
+#dock .primary{flex-direction:row;gap:10px;color:white;font-size:17px;width:126px;background:linear-gradient(115deg,#ff8738,#ff5925);box-shadow:0 3px 16px #ff6c2126,inset 0 1px #ffffff38}
+#dock .primary:hover{background:#ff8949}
+#dock hr{width:1px;background:#ffffff30;height:36px;border:none;margin:0 8px}
+.lenses{position:relative;pointer-events:auto}
+#lens{height:50px;font-size:14px;font-weight:bold;gap:12px;border-radius:26px;padding:0 18px}
+#lens[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#views{position:absolute;right:0;bottom:calc(100% + 12px);width:172px;border-radius:18px;padding:7px;background:#0e1722e8;max-height:55vh;overflow:auto}
+#views button{width:100%;height:42px;justify-content:flex-start;padding:0 12px;border-radius:12px;gap:12px}
+#views .on:after{content:"✓";margin-left:auto}
+#hint,#notice{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:13px;letter-spacing:1px}
+#hint{bottom:calc(5vh + 100px);text-shadow:0 1px 6px black;opacity:.76;transition:opacity .6s}
+#hint span{margin:0 6px}
+#notice{top:6vh;opacity:0;border-radius:24px;padding:12px 22px;transition:opacity .25s}
+#notice.show{opacity:1}
+#guide{max-width:min(420px,90vw);border-radius:26px;padding:30px;background:#13212bef;line-height:1.7}
+#guide::backdrop{background:#08152377}
+#guide small{color:#ff8a51}
+h2,h3,p{margin:0}h2{font-size:25px}h3{font-size:15px;margin-top:16px}p{color:#d2dce7;margin-top:6px}
+#close{position:absolute;top:16px;right:20px;font-size:28px}
+#touch{display:none;position:fixed;left:3%;right:3%;bottom:23%;justify-content:space-between;pointer-events:none}
+#touch button{width:58px;height:58px;margin:3px;font-weight:bold}
+#error{position:fixed;top:40%;text-align:center;width:100%}
+[hidden]{display:none!important}
+@media(pointer:coarse), (hover:none){#touch:not([hidden]){display:flex}#hint{display:none}}
+@media(max-width:930px){:root{--pad:20px}#dock button{width:58px}#dock .primary{width:100px}.meter{width:115px}#lens{padding:0 12px;gap:7px}strong{font-size:48px}}
+@media(max-width:740px) and (orientation:portrait){
+:root{--pad:16px}header{top:max(18px,env(safe-area-inset-top))}.brand b{font-size:20px}.brand svg{width:39px}.brand{gap:6px}small{font-size:8px;letter-spacing:1.4px}#utilities{gap:5px}#utilities button{width:35px;height:35px}
+footer{bottom:calc(104px + env(safe-area-inset-bottom))}#dock{bottom:-86px;width:min(96vw,450px);gap:0;padding:6px;justify-content:space-between;border-radius:20px}#dock button{width:17%;height:59px;font-size:12px}#dock .primary{width:27%;gap:6px;font-size:15px}#dock hr{margin:0 3px}#hint{bottom:200px}#notice{top:13vh}#lens{height:43px}#touch{bottom:29%}#touch button{width:46px;height:46px}
+}
+@media(max-height:540px){
+header{top:10px}footer{bottom:14px}.brand{transform:scale(.75);transform-origin:left}#utilities{gap:6px}#utilities button{width:33px;height:33px}#dock{transform:translateX(-50%) scale(.78);transform-origin:bottom}.meter,#lens{transform:scale(.76);transform-origin:bottom left}#lens{transform-origin:bottom right}#hint{display:none}#touch{bottom:32%}#touch button{width:40px;height:40px}#views{bottom:100%}
+}
+.clean header,.clean footer,.clean #hint,.clean #touch,.clean #notice{display:none!important}
+

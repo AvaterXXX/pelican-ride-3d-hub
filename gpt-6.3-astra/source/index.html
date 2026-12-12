@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>逆风飞驰 · Pelican Drive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="film" aria-label="鹈鹕的海岸公路，拖动镜头，滚轮缩放"></canvas><div class="shade"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 60 60" width="54" height="54"><circle fill="#ff702d" cx="30" cy="30" r="27"/><path fill="#fff" d="M1 11Q20 13 30 25Q35 16 39 17Q44 17 45 21L58 25Q49 32 40 26Q37 27 36 34Q34 43 13 44L20 39L4 38L18 34L5 29L19 28Q9 23 1 11"/><circle cx="41" cy="21" r="1.5" fill="#222"/></svg><div><b>逆风飞驰</b><small>PELICAN DRIVE</small></div></div>
+<div id="utilities"></div></header>
+<div id="notice" role="status"></div>
+<div id="hint">拖动旋转视角 <span>·</span> 滚轮缩放</div>
+<footer>
+<div class="meter"><div><strong id="speed">24</strong> <i>KM/H</i></div><div class="gauge"><div id="fill"></div></div><div class="odo"><span id="distance">0.00 KM</span><span id="mode">骑行中</span></div></div>
+<div id="dock" class="glass"></div>
+<div class="lenses">
+<div id="views" class="glass" hidden></div>
+<button id="lens" class="glass" aria-expanded="false"></button>
+</div></footer>
+<div id="touch" hidden><div><button data-key="a">←</button><button data-key="d">→</button></div><div><button data-key="s">刹车</button><button data-key="w">油门</button></div></div>
+<dialog id="guide" class="glass">
+<button id="close" aria-label="关闭">×</button><small>PELICAN DRIVE</small><h2>驾驶指南</h2>
+<h3>环顾海岸</h3><p>拖动画面旋转镜头，滚动鼠标滚轮或用双指缩放。按 C 切换机位，双击画面恢复当前机位。选择「自动环绕」可让镜头围绕鹈鹕移动。</p>
+<h3>骑自行车</h3><p>按 1 至 4 选择骑行动作，再按一次恢复正常骑行。点击橙色的「骑车」或按 E，鹈鹕会下车并换乘敞篷跑车。</p>
+<h3>开跑车</h3><p>上车后自动驾驶。按 W 加速，S 刹车，停车后再按 S 倒车。用 A 和 D 左右转向。方向键也能接管，按 R 恢复自动驾驶。点击「骑行」或按 E 换回自行车。</p>
+<p>空格键暂停或继续，按 M 开关声音，按 H 隐藏或恢复界面。</p>
+</dialog>
+<div id="error" hidden>无法启动 3D 画面，请在支持 WebGL 的浏览器中开启硬件加速后重试。</div>
+<script src="three.min.js"></script>
+<script src="studio.js"></script>
+<script src="coast.js"></script>
+<script src="rider.js"></script>
+<script src="roadster.js"></script>
+<script src="drive.js"></script>
+</body></html>
