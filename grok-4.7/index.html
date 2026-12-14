@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PELICAN OVERDRIVE · 鹈鹕极速大片 3D</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Viewport Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Cinematic Post Overlays -->
+  <div id="vignette-overlay"></div>
+  <div id="speed-lines-overlay"></div>
+  <div id="flash-overlay"></div>
+
+  <!-- Anamorphic 2.39:1 Letterbox Bars -->
+  <div class="letterbox-bar letterbox-top" id="letterbox-top"></div>
+  <div class="letterbox-bar letterbox-bottom" id="letterbox-bottom"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-studio">HOLLYWOOD 3D INTERACTIVE SHOWCASE</div>
+      <h1 class="loading-title">PELICAN <span>OVERDRIVE</span></h1>
+      <div class="loading-subtitle">鹈鹕骑行 · 极速换乘超跑</div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loading-bar-fill"></div>
+      </div>
+      <div class="loading-status" id="loading-status">正在初始化 3D 电影级渲染管线...</div>
+    </div>
+  </div>
+
+  <!-- Cinematic Director Subtitle / Action Toast -->
+  <div id="cinema-banner" class="hidden">
+    <div class="cinema-banner-tag" id="cinema-banner-tag">SCENE TRANSITION</div>
+    <div class="cinema-banner-text" id="cinema-banner-text">鹈鹕下车，正在登乘超跑驾驶位...</div>
+  </div>
+
+  <!-- Minimal UI Restore Button (when HUD hidden) -->
+  <button id="btn-restore-ui" class="restore-ui-btn hidden" title="显示控制面板 (U)">
+    <span>👁️ 显示界面 (U)</span>
+  </button>
+
+  <!-- Main HUD Overlay -->
+  <div id="hud-layer">
+    <!-- Top Header Bar -->
+    <header class="hud-top">
+      <div class="brand-cluster">
+        <div class="brand-badge">
+          <span class="rec-dot"></span>
+          <span class="brand-title">PELICAN <strong>OVERDRIVE</strong></span>
+        </div>
+        <div class="mode-pill" id="mode-pill">
+          <span class="pill-icon" id="mode-pill-icon">🚲</span>
+          <span id="mode-pill-text">自行车特技巡航</span>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <!-- Time of Day / Weather Grade -->
+        <div class="segmented-group" id="env-group" title="切换大片光影氛围">
+          <button class="seg-btn active" data-env="sunset">🌅 黄金日落</button>
+          <button class="seg-btn" data-env="night">🌃 霓虹夜战</button>
+          <button class="seg-btn" data-env="storm">⛈️ 风暴雷电</button>
+        </div>
+
+        <button class="icon-pill-btn active" id="btn-letterbox" title="2.39:1 好莱坞宽银幕黑边">🎬 宽银幕</button>
+        <button class="icon-pill-btn" id="btn-bullettime" title="子弹时间 0.25x 慢动作 (B)">⏱️ 子弹时间</button>
+        <button class="icon-pill-btn" id="btn-audio" title="开启/关闭电影合成音效 (M)">🔇 音效</button>
+        <button class="icon-pill-btn" id="btn-hide-ui" title="隐藏界面专注赏片 (U)">👁️ 隐藏UI</button>
+      </div>
+    </header>
+
+    <!-- Hero Vehicle Switch CTA (Floating Prominent Action) -->
+    <div class="hero-switch-dock">
+      <button id="btn-switch-vehicle" class="hero-switch-btn">
+        <span class="hero-switch-glow"></span>
+        <span class="hero-switch-icon" id="switch-icon">🏎️</span>
+        <span class="hero-switch-copy">
+          <strong id="switch-title">换乘汽车 · 进入驾驶位</strong>
+          <small id="switch-sub">点击后鹈鹕下自行车并登车开超跑 (E)</small>
+        </span>
+      </button>
+    </div>
+
+    <!-- Bottom Interactive Dock -->
+    <div class="hud-bottom">
+      <!-- Left Panel: Contextual Vehicle Actions -->
+      <section class="hud-panel panel-left">
+        <!-- BIKE CONTROLS PANEL -->
+        <div id="bike-controls-view">
+          <div class="panel-header">
+            <span class="panel-kicker">BICYCLE STUNT DECK</span>
+            <span class="panel-title">自行车特技与动作</span>
+          </div>
+
+          <div class="action-grid stunts-grid">
+            <button class="act-btn" data-stunt="wheelie"><kbd>1</kbd><span>🔥 翘头特技</span></button>
+            <button class="act-btn" data-stunt="jump"><kbd>2</kbd><span>🦅 腾空兔跳</span></button>
+            <button class="act-btn" data-stunt="stoppie"><kbd>3</kbd><span>⚡ 翘尾急刹</span></button>
+            <button class="act-btn" data-stunt="drift"><kbd>4</kbd><span>💨 甩尾漂移</span></button>
+            <button class="act-btn" data-stunt="nohands"><kbd>5</kbd><span>🪽 撒把展翅</span></button>
+            <button class="act-btn" data-stunt="spin360"><kbd>6</kbd><span>🌀 360°空翻</span></button>
+          </div>
+
+          <div class="control-row">
+            <div class="segmented-group full-width" id="bike-pace-group">
+              <button class="seg-btn" data-pace="cruise">巡航</button>
+              <button class="seg-btn active" data-pace="fast">疾驰</button>
+              <button class="seg-btn nitro-seg" data-pace="nitro">🔥 氮气爆发</button>
+            </div>
+          </div>
+
+          <div class="control-row slider-row">
+            <label for="bike-speed-slider">骑行速度</label>
+            <input type="range" id="bike-speed-slider" min="0" max="100" value="55" />
+            <span id="bike-speed-val">55%</span>
+          </div>
+
+          <div class="control-row mini-actions">
+            <button class="mini-btn" id="btn-bike-squawk">📢 鹈鹕鸣叫 (H)</button>
+            <button class="mini-btn active" id="btn-bike-lights">💡 车灯/轮毂灯</button>
+            <button class="mini-btn" id="btn-bike-autopilot-weave">🌊 自动压弯</button>
+          </div>
+        </div>
+
+        <!-- CAR CONTROLS PANEL -->
+        <div id="car-controls-view" class="hidden">
+          <div class="panel-header">
+            <span class="panel-kicker">SUPERCAR COCKPIT CONTROL</span>
+            <span class="panel-title">汽车驾驶与视角系统</span>
+          </div>
+
+          <!-- Autopilot vs Manual Switch -->
+          <div class="drive-mode-switch" id="drive-mode-group">
+            <button class="drive-mode-btn active" data-drive="autopilot" id="btn-mode-autopilot">
+              <span class="dm-icon">🤖</span>
+              <span class="dm-text">
+                <strong>自动驾驶</strong>
+                <small>AI 车道巡航与智能超车</small>
+              </span>
+            </button>
+            <button class="drive-mode-btn" data-drive="manual" id="btn-mode-manual">
+              <span class="dm-icon">🎮</span>
+              <span class="dm-text">
+                <strong>人工手动接管</strong>
+                <small>WASD / 方向键自由操控</small>
+              </span>
+            </button>
+          </div>
+
+          <!-- Interior Cameras -->
+          <div class="cam-subgroup">
+            <div class="sub-label">🚗 车内视角 (Interior)</div>
+            <div class="cam-chip-row">
+              <button class="cam-chip" data-carcam="interior_pov">主驾第一视角</button>
+              <button class="cam-chip" data-carcam="interior_passenger">副驾看鹈鹕</button>
+              <button class="cam-chip" data-carcam="interior_cabin">座舱全景</button>
+            </div>
+          </div>
+
+          <!-- Exterior Cameras -->
+          <div class="cam-subgroup">
+            <div class="sub-label">🎥 车外视角 (Exterior)</div>
+            <div class="cam-chip-row">
+              <button class="cam-chip active" data-carcam="ext_chase">大片追尾</button>
+              <button class="cam-chip" data-carcam="ext_bumper">贴地飞驰</button>
+              <button class="cam-chip" data-carcam="ext_side">侧面航拍</button>
+              <button class="cam-chip" data-carcam="ext_orbit">自由移动</button>
+            </div>
+          </div>
+
+          <!-- Supercar Actions -->
+          <div class="control-row mini-actions">
+            <button class="mini-btn nitro-mini" id="btn-car-nitro">🔥 氮气加速 (Shift)</button>
+            <button class="mini-btn" id="btn-car-drift">💨 漂移 (Space)</button>
+            <button class="mini-btn" id="btn-car-horn">📯 鸣笛 (H)</button>
+            <button class="mini-btn active" id="btn-car-lights">💡 车灯</button>
+          </div>
+
+          <!-- Autopilot Target Speed (visible in autopilot) -->
+          <div class="control-row slider-row" id="autopilot-speed-row">
+            <label for="car-cruise-slider">智驾巡航速度</label>
+            <input type="range" id="car-cruise-slider" min="60" max="260" value="155" />
+            <span id="car-cruise-val">155 km/h</span>
+          </div>
+
+          <!-- Manual Touch/Mouse Controls (visible in manual mode) -->
+          <div class="manual-pad hidden" id="manual-pad">
+            <div class="manual-hint">键盘 <strong>W A S D</strong> / <strong>方向键</strong> 驾驶 · <strong>Space</strong> 漂移 · <strong>Shift</strong> 氮气</div>
+            <div class="touch-controls">
+              <div class="touch-steer">
+                <button class="pad-btn" data-hold="left">◀ 左转</button>
+                <button class="pad-btn" data-hold="right">右转 ▶</button>
+              </div>
+              <div class="touch-pedals">
+                <button class="pad-btn brake-btn" data-hold="brake">刹车/倒车</button>
+                <button class="pad-btn gas-btn" data-hold="gas">油门加速 ▲</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Camera Director + Telemetry Speedometer -->
+      <section class="hud-panel panel-right">
+        <!-- Bike Camera Presets (hidden in car mode since car has dedicated interior/exterior chips) -->
+        <div id="bike-camera-section">
+          <div class="panel-header">
+            <span class="panel-kicker">CINEMA CAMERA RIG</span>
+            <span class="panel-title">电影镜头机位</span>
+          </div>
+          <div class="cam-chip-row bike-cam-grid">
+            <button class="cam-chip active" data-bikecam="orbit">🎯 自由环绕</button>
+            <button class="cam-chip" data-bikecam="hero_low">🎬 低角大片</button>
+            <button class="cam-chip" data-bikecam="heli">🚁 直升机航拍</button>
+            <button class="cam-chip" data-bikecam="closeup">🔍 特写镜头</button>
+            <button class="cam-chip" data-bikecam="director">🎞️ 导演自动切镜</button>
+          </div>
+        </div>
+
+        <!-- Telemetry Gauge -->
+        <div class="telemetry-card">
+          <div class="speed-display">
+            <div class="speed-value" id="hud-speed">42</div>
+            <div class="speed-meta">
+              <span class="speed-unit">KM/H</span>
+              <span class="gear-badge" id="hud-gear">GEAR 3</span>
+            </div>
+          </div>
+          <div class="nitro-meter">
+            <div class="nitro-label">
+              <span>NITRO BOOST</span>
+              <span id="hud-status-mini">READY</span>
+            </div>
+            <div class="nitro-track">
+              <div class="nitro-fill" id="hud-nitro-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="camera-hint" id="camera-hint">
+            🖱️ 左键拖动自由移动镜头 · 滚轮缩放 · 右键平移
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Three.js Module Bootstrapper (works seamlessly on both http:// and file://) -->
+  <script type="module">
+    async function loadThreeWithFallback() {
+      const cdns = [
+        {
+          three: 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
+          orbit: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+          composer: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js',
+          renderPass: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js',
+          bloomPass: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js',
+          outputPass: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js',
+          roomEnv: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'
+        },
+        {
+          three: 'https://unpkg.com/three@0.170.0/build/three.module.js',
+          orbit: 'https://unpkg.com/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+          composer: 'https://unpkg.com/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js',
+          renderPass: 'https://unpkg.com/three@0.170.0/examples/jsm/postprocessing/RenderPass.js',
+          bloomPass: 'https://unpkg.com/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js',
+          outputPass: 'https://unpkg.com/three@0.170.0/examples/jsm/postprocessing/OutputPass.js',
+          roomEnv: 'https://unpkg.com/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'
+        }
+      ];
+
+      let lastErr = null;
+      for (const cdn of cdns) {
+        try {
+          const [THREE, orbitMod, compMod, rpMod, bpMod, opMod, envMod] = await Promise.all([
+            import(cdn.three),
+            import(cdn.orbit),
+            import(cdn.composer),
+            import(cdn.renderPass),
+            import(cdn.bloomPass),
+            import(cdn.outputPass),
+            import(cdn.roomEnv)
+          ]);
+          window.THREE = THREE;
+          window.THREE_ADDONS = {
+            OrbitControls: orbitMod.OrbitControls,
+            EffectComposer: compMod.EffectComposer,
+            RenderPass: rpMod.RenderPass,
+            UnrealBloomPass: bpMod.UnrealBloomPass,
+            OutputPass: opMod.OutputPass,
+            RoomEnvironment: envMod.RoomEnvironment
+          };
+          window.__THREE_LOADED__ = true;
+          window.dispatchEvent(new CustomEvent('three-ready'));
+          return;
+        } catch (err) {
+          lastErr = err;
+          console.warn('CDN fallback triggered:', err);
+        }
+      }
+      const statusEl = document.getElementById('loading-status');
+      if (statusEl) {
+        statusEl.textContent = '3D 引擎加载失败，请检查网络连接后刷新页面。';
+      }
+      console.error('Failed to load Three.js:', lastErr);
+    }
+    loadThreeWithFallback();
+  </script>
+
+  <!-- Modular Classic Scripts (100% compatible with both file:// and http://) -->
+  <script defer src="js/textures.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/pelican.js"></script>
+  <script defer src="js/bicycle.js"></script>
+  <script defer src="js/car.js"></script>
+  <script defer src="js/camera.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

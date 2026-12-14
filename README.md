@@ -1,12 +1,12 @@
-鹈鹕骑车 + 换汽车 · 九个版本，同一道题
+鹈鹕骑车 + 换汽车 · 十个版本，同一道题
 
 **进入页：** <https://avaterxxx.github.io/pelican-ride-3d-hub/>
 
 我们给 AI 同一道提示词，让它从零制作一个 Three.js 互动网页。鹈鹕先骑自行车，玩家点击按钮后，它会下车并坐进汽车驾驶座。玩家可以切换镜头，也可以随时接管驾驶。
 
-本仓库收录了 6 家厂商的 9 个作品，每个版本都有独立目录。[只看 DeepSeek 1017 和 1214](https://avaterxxx.github.io/pelican-ride-3d-hub/#deepseek)。
+本仓库收录了 6 家厂商的 10 个作品，每个版本都有独立目录。[只看 DeepSeek 1017 和 1214](https://avaterxxx.github.io/pelican-ride-3d-hub/#deepseek)。
 
-## 九个版本
+## 十个版本
 
 | # | 模型 | 厂商 | 构建工具 | 发布 | 耗时 | Token | 模型请求 | 成本 | 试玩 |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -19,6 +19,11 @@
 | 7 | Grok4.7 fast Xhigh思考 | xAI | Grok Build | 2026-12-05 | 46 min 14 s | ≈ 23.05 M | 164 | ≥ US$4.82 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/grok-4.7-fast-xhigh/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7-fast-xhigh) |
 | 8 | GPT-6.3 Astra | OpenAI | Codex Desktop | 2026-12-12 | 16 min 40 s | ≈ 1.69 M | 35 | ≈ US$2.25 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/gpt-6.3-astra/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/gpt-6.3-astra) |
 | 9 | DeepSeek V4.1 Flash 1214 | DeepSeek | dsh | 2026-12-14 | 1 h 4 min 4 s | ≈ 139.51 M | 257 | ¥4.96 ≈ US$0.74 | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/deepseek-v4.1-flash-1214/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1214) |
+| 10 | Grok 4.7 | xAI | Grok Build | 2026-12-15 | 32 min | ≈ 3.62 M | 31 | ≈ US$2.13（Neon 标价） | [进入](https://avaterxxx.github.io/pelican-ride-3d-hub/grok-4.7/) · [目录](https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7) |
+
+### Grok 4.7（2026-12-15）
+
+这一版没有 xAI 账单。Token 从会话日志还原，费用按 [Gemini 4 Neon](https://aistudio.google.com/docs/pricing) 标准价计算：未缓存输入 $3 / 百万，隐式缓存读取 $0.15 / 百万，输出 $15 / 百万。日志可核对的合计是 **3,624,494 Tokens、US$2.13**。思考 token 没有写进日志；若按可见输出的一半估算，再加 38,253 tokens、US$0.57，合计约 US$2.70。上传到本仓库的这一轮不计入。
 
 ### DeepSeek V4.1 Flash 1214
 
@@ -31,7 +36,7 @@
 ```text
 pelican-ride-3d-hub/
 ├─ index.html                      ← 进入页（单文件，自带样式与脚本，无外部依赖）
-├─ shots/                          ← 九个版本的缩略图（JPEG）
+├─ shots/                          ← 十个版本的缩略图（JPEG）
 ├─ deepseek-v4.1-flash-1017/       ← DeepSeek V4.1 Flash 1017 · dsh
 ├─ deepseek-v4.1-flash-1214/       ← DeepSeek V4.1 Flash 1214 · dsh
 ├─ minimax-m3.1-flash/             ← MiniMax M3.1 Flash · MiniMax Code
@@ -40,7 +45,8 @@ pelican-ride-3d-hub/
 ├─ glm-5.4/                        ← GLM-5.4 · ZCode
 ├─ minimax-m4/                     ← MiniMax-M4 · MiniMax Code
 ├─ grok-4.7-fast-xhigh/            ← Grok4.7 fast Xhigh思考 · Grok Build
-└─ gpt-6.3-astra/                  ← GPT-6.3 Astra · Codex Desktop
+├─ gpt-6.3-astra/                  ← GPT-6.3 Astra · Codex Desktop
+└─ grok-4.7/                       ← Grok 4.7 · Grok Build（2026-12-15）
 ```
 
 前七个版本目录是原先独立仓库的完整内容，原样合并进来（保留了各自的提交历史）。GPT-6.3 Astra 是后来补进总入口的，目录里是 Codex Desktop 当时写出的成品和源码。
