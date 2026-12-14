@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>鹈鹕骑车 + 换汽车 · 八个模型，同一道题 | 总入口</title>
-<meta name="description" content="同一道提示词交给 8 个模型（DeepSeek、MiniMax M3.1 Flash / M4、GLM-5.3 Flash / 5.4、Kimi K3.1 Pro、Grok4.7 fast Xhigh思考、GPT-6.3 Astra）各自从零做一个 Three.js 3D 网页：鹈鹕骑自行车，再换开汽车。八个版本都在本仓库里，一个版本一个目录，按厂商区分，点卡片直接进入试玩。">
-<meta property="og:title" content="鹈鹕骑车 + 换汽车 · 八个模型，同一道题">
-<meta property="og:description" content="8 个 AI 模型、同一道提示词、8 个独立版本的 3D 网页总入口。一个仓库、一个版本一个目录，按厂商区分，点卡片进入试玩。">
+<title>鹈鹕骑车 + 换汽车 · 九个版本，同一道题 | 总入口</title>
+<meta name="description" content="让鹈鹕骑车、下车，再开跑车。用同一道题比较 6 家厂商的 9 个 3D 网页作品，包括 DeepSeek V4.1 Flash 1017 和 1214 两个版本。每版都可在线试玩并查看源码。">
+<meta property="og:title" content="鹈鹕骑车 + 换汽车 · 九个版本，同一道题">
+<meta property="og:description" content="6 家厂商、同一道提示词、9 个独立版本的 3D 网页总入口。一个仓库、一个版本一个目录，按厂商区分，点卡片进入试玩。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://avaterxxx.github.io/pelican-ride-3d-hub/shots/minimax-m4.jpg">
 <meta name="color-scheme" content="dark">
@@ -171,21 +171,21 @@
 <div class="bar bot" aria-hidden="true"></div>
 
 <header class="hero wrap">
-  <div class="eyebrow">Same prompt · Eight models · One pelican</div>
+  <div class="eyebrow">Same prompt · Nine versions · One pelican</div>
   <h1>鹈鹕骑车<span class="plus">+</span>换汽车</h1>
   <p class="lead">
-    同一道提示词，交给 8 个模型各自从零写一个 Three.js 3D 网页：一只鹈鹕骑着自行车，按一下就下车换开汽车。
-    八个版本现在都在<strong>这一个仓库</strong>里，一个版本一个目录——下面按<strong>厂商</strong>分好类，点卡片直接进去玩。
+    给 AI 同一道题，让它从零做一个 3D 网页。鹈鹕先骑自行车，点击按钮后，它会下车并坐进汽车驾驶座。
+    这里收录了 6 家厂商的 9 个作品。在下方选择 DeepSeek 就能单独比较 1017 和 1214 两版。
   </p>
   <ul class="facts">
-    <li><b>8</b>个版本</li>
+    <li><b>9</b>个版本</li>
     <li><b>6</b>家厂商</li>
-    <li><b>10-18</b>→<b>12-12</b>发布</li>
+    <li><b>10-18</b>→<b>12-14</b>发布</li>
     <li><b>0</b>外部美术素材</li>
   </ul>
 
   <details class="prompt">
-    <summary>八个版本共用的原始提示词</summary>
+    <summary>九个版本共用的原始提示词</summary>
     <blockquote>
       你给我做一个网页 3D展示的鹈鹕骑自行车 注意镜头应该可以移动，且整体感觉要类似好莱坞大片 背景等内容你自行创造
       功能以及自行车动作等应该有多种选项 同时应该存在骑车按钮，点击后鹈鹕从自行车上下来进入骑车驾驶位开始开汽车
@@ -198,22 +198,22 @@
   <nav class="filters" aria-label="按厂商筛选">
     <div class="chips" role="group" aria-label="厂商筛选">
       <span class="label">厂商</span>
-      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="n">8</span>全部</button>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="n">9</span>全部</button>
       <button class="chip" type="button" data-filter="glm" style="--vc:var(--c-glm)" aria-pressed="false"><span class="dot"></span>智谱 GLM<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="minimax" style="--vc:var(--c-minimax)" aria-pressed="false"><span class="dot"></span>MiniMax<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="kimi" style="--vc:var(--c-kimi)" aria-pressed="false"><span class="dot"></span>Kimi<span class="n">1</span></button>
-      <button class="chip" type="button" data-filter="deepseek" style="--vc:var(--c-deepseek)" aria-pressed="false"><span class="dot"></span>DeepSeek<span class="n">1</span></button>
+      <button class="chip" type="button" data-filter="deepseek" style="--vc:var(--c-deepseek)" aria-pressed="false"><span class="dot"></span>DeepSeek<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="xai" style="--vc:var(--c-xai)" aria-pressed="false"><span class="dot"></span>xAI<span class="n">1</span></button>
       <button class="chip" type="button" data-filter="openai" style="--vc:var(--c-openai)" aria-pressed="false"><span class="dot"></span>OpenAI<span class="n">1</span></button>
     </div>
   </nav>
-  <p class="count" id="count" aria-live="polite">共 8 个版本，按发布时间排序</p>
+  <p class="count" id="count" aria-live="polite">共 9 个版本，按发布时间排序</p>
 
   <section class="grid" id="grid" aria-label="版本列表">
 
     <article class="card" data-vendor="deepseek" style="--vc:var(--c-deepseek)">
       <a class="shot" href="deepseek-v4.1-flash-1017/" target="_blank" rel="noopener">
-        <img src="shots/deepseek.jpg" width="960" height="540" loading="lazy" alt="DeepSeek 版截图：低多边形沙漠公路，鹈鹕侧身骑车，两侧是操作面板">
+        <img src="shots/deepseek.jpg" width="960" height="540" loading="lazy" alt="DeepSeek 1017 版截图：低多边形沙漠公路，鹈鹕侧身骑车，两侧是操作面板">
         <span class="vendor">DeepSeek</span>
         <span class="work">PELICAN · RIDE / 鹈鹕公路</span>
       </a>
@@ -224,7 +224,7 @@
           <div class="tile"><b>80.73 M</b><span>Token</span></div>
           <div class="tile"><b>277</b><span>模型请求</span></div>
         </div>
-        <p class="desc">最早的版本，用 dsh 构建。低多边形风格：单文件 Three.js，鹈鹕骑自行车、下车换乘敞篷跑车，可移动电影镜头、自动 / 手动驾驶、昼夜调节。</p>
+        <p class="desc">1017 沙漠公路版，构建费用约 US$2.44。低多边形风格：单文件 Three.js，鹈鹕骑自行车、下车换乘敞篷跑车，可移动电影镜头、自动 / 手动驾驶、昼夜调节。</p>
         <div class="links"><a class="btn play" href="deepseek-v4.1-flash-1017/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017" target="_blank" rel="noopener">源码 ↗</a></div>
       </div>
     </article>
@@ -341,7 +341,6 @@
       <a class="shot" href="gpt-6.3-astra/" target="_blank" rel="noopener">
         <img src="shots/gpt-63-astra.jpg" width="960" height="540" loading="lazy" alt="GPT-6.3 Astra 版截图：夕阳海岸公路，鹈鹕骑着青色自行车，侧面是海面和灯塔">
         <span class="vendor">OpenAI</span>
-        <span class="new">NEW</span>
         <span class="work">逆风飞驰 · PELICAN DRIVE</span>
       </a>
       <div class="body">
@@ -356,11 +355,30 @@
       </div>
     </article>
 
+    <article class="card" data-vendor="deepseek" style="--vc:var(--c-deepseek)">
+      <a class="shot" href="deepseek-v4.1-flash-1214/" target="_blank" rel="noopener">
+        <img src="shots/deepseek-1214.jpg" width="960" height="540" loading="lazy" alt="DeepSeek 1214 版截图，鹈鹕沿着日落时的海岸公路骑行">
+        <span class="vendor">DeepSeek</span>
+        <span class="new">NEW</span>
+        <span class="work">鹈鹕 · 黄金海岸 / GOLDEN COAST</span>
+      </a>
+      <div class="body">
+        <h3 class="model">DeepSeek V4.1 Flash 1214<small><b>dsh</b> · 2026-12-14 发布</small></h3>
+        <div class="tiles">
+          <div class="tile"><b>1h 04m 04s</b><span>构建耗时</span></div>
+          <div class="tile" title="139,506,628 Tokens"><b>139.51 M</b><span>Token</span></div>
+          <div class="tile"><b>257</b><span>API 请求</span></div>
+        </div>
+        <p class="desc">1214 黄金海岸版。鹈鹕停好单车，走向红色 GT 跑车，开门入座后点火。可以从驾驶舱看仪表，也可以切到车外跟拍。构建费用为 ¥4.96，约合 US$0.74。</p>
+        <div class="links"><a class="btn play" href="deepseek-v4.1-flash-1214/" target="_blank" rel="noopener">▶ 进入试玩</a><a class="btn repo" href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1214" target="_blank" rel="noopener">源码 ↗</a></div>
+      </div>
+    </article>
+
   </section>
 
   <section class="block" id="compare">
-    <h2>八个版本对照</h2>
-    <p class="sub">Token、模型请求、工具调用三栏取自各版本构建会话的日志（Kimi 版取自其 README）。Token 为「输入（含缓存命中）+ 输出」的合计。</p>
+    <h2>九个版本对照</h2>
+    <p class="sub">数据来自各版本的会话日志、账单或项目说明。DeepSeek 1214 的 DSH 账单共计 139,506,628 Tokens，美元费用按 12 月 14 日中间价折算（1 美元兑 6.7057 元人民币）。</p>
     <div class="tablewrap">
       <table>
         <thead>
@@ -374,58 +392,65 @@
           <tr data-vendor="deepseek" style="--vc:var(--c-deepseek)">
             <td>1</td><td><span class="tag">DeepSeek</span> V4.1 Flash 1017</td><td>dsh</td><td>2026-10-18</td>
             <td class="num">~2 h</td>
-            <td class="num"><span class="track"><i style="width:79.8%"></i></span>80.73 M</td>
+            <td class="num"><span class="track"><i style="width:57.9%"></i></span>80.73 M</td>
             <td class="num">277</td><td class="num">401</td><td class="num">≈ US$2.44</td>
             <td><a href="deepseek-v4.1-flash-1017/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1017" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="minimax" style="--vc:var(--c-minimax)">
             <td>2</td><td><span class="tag">MiniMax</span> M3.1 Flash</td><td>MiniMax Code</td><td>2026-10-19</td>
             <td class="num">~3 h</td>
-            <td class="num"><span class="track"><i style="width:100%"></i></span>101.15 M</td>
+            <td class="num"><span class="track"><i style="width:72.5%"></i></span>101.15 M</td>
             <td class="num">375</td><td class="num">376</td><td class="num na">—</td>
             <td><a href="minimax-m3.1-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m3.1-flash" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="glm" style="--vc:var(--c-glm)">
             <td>3</td><td><span class="tag">智谱 GLM</span> GLM-5.3-Flash</td><td>ZCode</td><td>2026-10-19</td>
             <td class="num">65m 56s</td>
-            <td class="num"><span class="track"><i style="width:10.9%"></i></span>11.06 M</td>
+            <td class="num"><span class="track"><i style="width:7.9%"></i></span>11.06 M</td>
             <td class="num">62</td><td class="num">76</td><td class="num na">—</td>
             <td><a href="glm-5.3-flash/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.3-flash" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="kimi" style="--vc:var(--c-kimi)">
             <td>4</td><td><span class="tag">Kimi</span> K3.1 Pro</td><td>Kimi Code Desktop</td><td>2026-10-24</td>
             <td class="num">~2h 52m</td>
-            <td class="num"><span class="track"><i style="width:36.6%"></i></span>37.07 M</td>
+            <td class="num"><span class="track"><i style="width:26.6%"></i></span>37.07 M</td>
             <td class="num">210</td><td class="num">258</td><td class="num">≈ US$9.81</td>
             <td><a href="kimi-k3.1-pro/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/kimi-k3.1-pro" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="glm" style="--vc:var(--c-glm)">
             <td>5</td><td><span class="tag">智谱 GLM</span> GLM-5.4</td><td>ZCode</td><td>2026-12-01</td>
             <td class="num">54m 35s</td>
-            <td class="num"><span class="track"><i style="width:5.7%"></i></span>5.78 M</td>
+            <td class="num"><span class="track"><i style="width:4.1%"></i></span>5.78 M</td>
             <td class="num">48</td><td class="num">77</td><td class="num na">订阅套餐</td>
             <td><a href="glm-5.4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/glm-5.4" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="minimax" style="--vc:var(--c-minimax)">
             <td>6</td><td><span class="tag">MiniMax</span> MiniMax-M4</td><td>MiniMax Code</td><td>2026-12-03</td>
             <td class="num">~2h 11m <span class="tag min">有效生成</span></td>
-            <td class="num"><span class="track"><i style="width:50.5%"></i></span>51.10 M</td>
+            <td class="num"><span class="track"><i style="width:36.6%"></i></span>51.10 M</td>
             <td class="num">317</td><td class="num">391</td><td class="num na">¥469 套餐</td>
             <td><a href="minimax-m4/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/minimax-m4" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="xai" style="--vc:var(--c-xai)">
             <td>7</td><td><span class="tag">xAI</span> Grok4.7 fast Xhigh思考</td><td>Grok Build</td><td>2026-12-05</td>
             <td class="num">46m 14s</td>
-            <td class="num"><span class="track"><i style="width:22.8%"></i></span>23.05 M</td>
+            <td class="num"><span class="track"><i style="width:16.5%"></i></span>23.05 M</td>
             <td class="num">164</td><td class="num">265</td><td class="num">≥ US$4.82</td>
             <td><a href="grok-4.7-fast-xhigh/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/grok-4.7-fast-xhigh" target="_blank" rel="noopener">目录</a></td>
           </tr>
           <tr data-vendor="openai" style="--vc:var(--c-openai)">
             <td>8</td><td><span class="tag">OpenAI</span> GPT-6.3 Astra</td><td>Codex Desktop</td><td>2026-12-12</td>
             <td class="num">16m 40s</td>
-            <td class="num"><span class="track"><i style="width:1.7%"></i></span>1.69 M</td>
+            <td class="num"><span class="track"><i style="width:1.2%"></i></span>1.69 M</td>
             <td class="num">35</td><td class="num">34</td><td class="num">≈ US$2.25</td>
             <td><a href="gpt-6.3-astra/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/gpt-6.3-astra" target="_blank" rel="noopener">目录</a></td>
+          </tr>
+          <tr data-vendor="deepseek" style="--vc:var(--c-deepseek)">
+            <td>9</td><td><span class="tag">DeepSeek</span> V4.1 Flash 1214</td><td>dsh</td><td>2026-12-14</td>
+            <td class="num">1h 04m 04s</td>
+            <td class="num" title="139,506,628 Tokens"><span class="track"><i style="width:100.0%"></i></span>139.51 M</td>
+            <td class="num">257</td><td class="num">290</td><td class="num">¥4.96 ≈ US$0.74</td>
+            <td><a href="deepseek-v4.1-flash-1214/" target="_blank" rel="noopener">试玩</a> · <a href="https://github.com/AvaterXXX/pelican-ride-3d-hub/tree/main/deepseek-v4.1-flash-1214" target="_blank" rel="noopener">目录</a></td>
           </tr>
         </tbody>
       </table>

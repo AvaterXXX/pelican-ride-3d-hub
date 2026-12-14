@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050912" />
+  <title>鹈鹕 · 黄金海岸 — Pelican: Golden Coast</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111c'/%3E%3Cpath d='M14 40c8-3 12-11 16-21 4 7 9 10 15 12-6 1-9 4-12 8 6-1 10 0 16 3-9 5-18 5-27 2-3-1-5-2-8-4Z' fill='%23fff0d8'/%3E%3Cpath d='M31 21c3-1 6 0 9 2l14 4-13 4c-2 3-6 4-10 4 2-5 2-9 0-14Z' fill='%23ff9a52'/%3E%3C/svg%3E" />
+  <meta name="description" content="一部可以驾驶的电影：鹈鹕骑单车穿过黄金时刻的海岸大道，然后坐进 GT 跑车，切换车内车外镜头，在自动驾驶与人工接管之间自由切换。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-phase="bike" data-style="cruise" data-quality="high">
+  <div id="app">
+    <canvas id="scene" aria-label="3D 电影场景：鹈鹕骑自行车，前方停着一辆 GT 跑车"></canvas>
+
+    <!-- cinematic overlays -->
+    <div class="grade" aria-hidden="true"></div>
+    <div class="speed-lines" id="speed-lines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <svg class="grain" id="grain" aria-hidden="true">
+      <filter id="grain-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain-filter)" />
+    </svg>
+    <div class="cinema-bars" aria-hidden="true"><div class="bar bar--top"></div><div class="bar bar--bottom"></div></div>
+
+    <!-- top navigation -->
+    <header class="topbar ui-chrome" id="topbar">
+      <div class="brand" aria-label="Pelican Golden Coast">
+        <svg class="brand-mark" viewBox="0 0 72 72" aria-hidden="true">
+          <circle cx="36" cy="36" r="34" fill="none" stroke="rgba(255,236,207,.45)" stroke-width="1.4"/>
+          <path d="M18 46c8-3 13-11 17-22 4 7 9 10 16 12-6 1-10 4-13 8 6-1 11 0 17 3-9 5-19 6-28 3-3-1-6-2-9-4Z" fill="#fff0d8"/>
+          <path d="M35 24c3-1 7 0 10 2l15 4-14 4c-2 3-6 5-11 4 2-5 2-9 0-14Z" fill="#ff9a52"/>
+          <path d="M52 32c5 0 10 1 14 3-5 2-10 2-15 1Z" fill="#ffd18b"/>
+          <circle cx="43" cy="27" r="1.6" fill="#0a1220"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-kicker">GOLDEN HOUR PICTURES</span>
+          <span class="brand-name">PELICAN <em>Golden Coast</em></span>
+        </div>
+      </div>
+      <div class="scene-indicator" id="scene-indicator">
+        <span class="scene-dot"></span>
+        <span id="scene-label">第 01 幕 · 海岸骑行</span>
+      </div>
+      <div class="top-actions" role="group" aria-label="页面设置">
+        <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" title="开启 / 关闭环境音效">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sound-wave" d="M16 9c1.6 1.7 1.6 4.3 0 6M18.6 6.6c3 3 3 7.8 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="sound-label">声音</span>
+        </button>
+        <button class="icon-btn" id="btn-quality" type="button" title="切换画质">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m5 10V4m5 13v-7m5 7V8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span>画质 <span id="quality-label">高</span></span>
+        </button>
+        <button class="icon-btn" id="btn-bars" type="button" aria-pressed="true" title="切换电影宽银幕遮幅">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="2.2"/></svg>
+          <span>遮幅</span>
+        </button>
+        <button class="icon-btn" id="btn-ui" type="button" aria-pressed="false" title="隐藏 / 显示界面（H）">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>沉浸</span>
+        </button>
+        <button class="icon-btn icon-btn--round" id="btn-help" type="button" aria-label="帮助与快捷键" title="帮助与快捷键">?</button>
+      </div>
+    </header>
+
+    <!-- ================= BIKE PHASE ================= -->
+    <aside class="panel side-panel ui-chrome" id="panel-bike" aria-label="骑行控制面板">
+      <section class="panel-section">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2>镜头</h2>
+          <span class="section-en">CAMERA</span>
+        </div>
+        <div class="chip-grid chip-grid--2" id="bike-cam-group" role="group" aria-label="自行车镜头">
+          <button class="chip is-active" type="button" data-bike-cam="orbit" aria-pressed="true">电影环绕</button>
+          <button class="chip" type="button" data-bike-cam="hero" aria-pressed="false">低机位英雄</button>
+          <button class="chip" type="button" data-bike-cam="chase" aria-pressed="false">追随</button>
+          <button class="chip" type="button" data-bike-cam="free" aria-pressed="false">自由运镜</button>
+        </div>
+        <p class="panel-note" id="bike-cam-note">拖拽可随时改变机位 · 滚轮缩放 · 双击复位</p>
+      </section>
+      <section class="panel-section">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2>骑行风格</h2>
+          <span class="section-en">RIDE STYLE</span>
+        </div>
+        <div class="style-list" id="style-group" role="group" aria-label="骑行风格">
+          <button class="style-card is-active" type="button" data-style="cruise" aria-pressed="true">
+            <span class="style-badge">01</span>
+            <span class="style-copy"><strong>电影巡航</strong><small>海风、夕阳与从容的节奏</small></span>
+            <span class="style-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="style-card" type="button" data-style="sprint" aria-pressed="false">
+            <span class="style-badge">02</span>
+            <span class="style-copy"><strong>极速冲刺</strong><small>压低身姿，把海岸线甩在身后</small></span>
+            <span class="style-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="style-card" type="button" data-style="wheelie" aria-pressed="false">
+            <span class="style-badge">03</span>
+            <span class="style-copy"><strong>翘头特技</strong><small>展开双翼，前轮离地的一刻</small></span>
+            <span class="style-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="style-card" type="button" data-style="coast" aria-pressed="false">
+            <span class="style-badge">04</span>
+            <span class="style-copy"><strong>展翅滑行</strong><small>松开脚踏，乘着暮色滑翔</small></span>
+            <span class="style-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="panel-note">快捷键 <kbd>1</kbd>–<kbd>4</kbd> 切换风格 · <kbd>C</kbd> 切换镜头</p>
+      </section>
+    </aside>
+
+    <!-- bike telemetry -->
+    <section class="hud telemetry-bike ui-chrome" id="telemetry-bike" aria-label="骑行数据">
+      <div class="telemetry-top">
+        <span class="kicker">LIVE TELEMETRY</span>
+        <span class="live-tag"><i></i>LIVE</span>
+      </div>
+      <div class="speed-row">
+        <span class="speed-value" id="bike-speed">0</span>
+        <span class="speed-unit">km/h</span>
+      </div>
+      <div class="metric-row">
+        <div><span>踏频</span><strong id="bike-cadence">0</strong><small>rpm</small></div>
+        <div><span>里程</span><strong id="bike-distance">0.00</strong><small>km</small></div>
+        <div><span>状态</span><strong id="bike-style-mini">巡航</strong></div>
+      </div>
+    </section>
+
+    <!-- primary call to action -->
+    <div class="cta-wrap ui-chrome" id="cta-wrap">
+      <div class="cta-hint"><span>THE SWITCH</span> 停靠 · 换乘 · 出发</div>
+      <button class="ride-btn" id="ride-car-btn" type="button" aria-label="骑车：下车并坐进汽车驾驶位">
+        <span class="ride-btn__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="13" cy="32" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="35" cy="32" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 32l7-11h8l5 11M20 21l4 11h-3M28 21l-2-5h5M31 16h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="ride-btn__copy">
+          <strong>骑车</strong>
+          <span>下自行车 · 坐上驾驶位 · 点火出发</span>
+        </span>
+        <span class="ride-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 36 24"><path d="M2 12h29M22 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <div class="cta-foot">点击后自动播放换乘过场，随后进入自动驾驶</div>
+    </div>
+
+    <!-- interaction hint -->
+    <div class="camera-hint ui-chrome" id="camera-hint">
+      <div class="mouse-glyph" aria-hidden="true"><span></span></div>
+      <div><strong>自由镜头</strong><span>拖拽旋转 · 滚轮缩放 · 双击复位</span></div>
+    </div>
+
+    <!-- ================= CAR PHASE ================= -->
+    <aside class="panel side-panel ui-chrome" id="panel-car" aria-label="驾驶镜头与巡航控制">
+      <section class="panel-section">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2>镜头视角</h2>
+          <span class="section-en">CAMERA</span>
+        </div>
+        <div class="chip-grid chip-grid--2" id="car-cam-group" role="group" aria-label="汽车镜头">
+          <button class="chip" type="button" data-car-cam="chase" aria-pressed="false">追尾</button>
+          <button class="chip" type="button" data-car-cam="cinematic" aria-pressed="false">电影环绕</button>
+          <button class="chip" type="button" data-car-cam="low" aria-pressed="false">低机位</button>
+          <button class="chip" type="button" data-car-cam="cockpit" aria-pressed="true">驾驶舱</button>
+          <button class="chip" type="button" data-car-cam="cabin" aria-pressed="false">座舱侧窗</button>
+        </div>
+        <p class="panel-note" id="car-cam-note">驾驶舱第一视角：拖拽可环顾车内与后视镜方向</p>
+      </section>
+      <section class="panel-section">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2>巡航设定</h2>
+          <span class="section-en">AUTO CRUISE</span>
+        </div>
+        <div class="cruise-list" id="cruise-group" role="group" aria-label="自动驾驶巡航速度">
+          <button class="cruise-card" type="button" data-cruise="breeze" aria-pressed="false"><strong>60</strong><span>悠游</span><small>km/h</small></button>
+          <button class="cruise-card is-active" type="button" data-cruise="cruise" aria-pressed="true"><strong>100</strong><span>巡航</span><small>km/h</small></button>
+          <button class="cruise-card" type="button" data-cruise="blaze" aria-pressed="false"><strong>140</strong><span>狂飙</span><small>km/h</small></button>
+        </div>
+        <p class="panel-note" id="cruise-note">仅自动驾驶时生效。切到人工接管后可随时恢复。</p>
+      </section>
+    </aside>
+
+    <!-- drive mode -->
+    <section class="hud drive-mode ui-chrome" id="drive-mode" aria-label="驾驶模式">
+      <div class="telemetry-top">
+        <span class="kicker">DRIVE MODE</span>
+        <span class="mode-badge" id="mode-badge">AUTOPILOT</span>
+      </div>
+      <div class="mode-switch" role="group" aria-label="切换驾驶模式">
+        <button class="mode-btn is-active" id="mode-auto" type="button" data-mode="auto" aria-pressed="true">
+          <strong>自动驾驶</strong><small>车道保持 · 电影巡航</small>
+        </button>
+        <button class="mode-btn" id="mode-manual" type="button" data-mode="manual" aria-pressed="false">
+          <strong>人工接管</strong><small>W A S D / 方向键</small>
+        </button>
+      </div>
+      <p class="mode-note" id="mode-note">自动驾驶已接管。按下 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 或方向键可随时接管。</p>
+    </section>
+
+    <!-- auto banner / manual touch pad -->
+    <div class="auto-banner ui-chrome" id="auto-banner">
+      <span class="pulse-dot"></span>
+      <strong>自动驾驶巡航中</strong>
+      <span>按 W / A / S / D 或方向键随时接管 · <kbd>F</kbd> 切换模式</span>
+    </div>
+    <div class="drive-pad ui-chrome" id="drive-pad" aria-label="手动驾驶按键">
+      <div class="pad-cluster pad-steer">
+        <button type="button" class="pad-btn pad-btn--steer" data-pad="left" aria-label="左转"><span class="pad-arrow">◀</span><small>左转</small></button>
+        <button type="button" class="pad-btn pad-btn--steer" data-pad="right" aria-label="右转"><span class="pad-arrow">▶</span><small>右转</small></button>
+      </div>
+      <div class="pad-cluster pad-pedals">
+        <button type="button" class="pad-btn pad-btn--brake" data-pad="brake" aria-label="刹车 / 倒车"><span>刹车</span><small>S / ↓</small></button>
+        <button type="button" class="pad-btn pad-btn--boost" data-pad="boost" aria-label="氮气加速"><span>氮气</span><small>Shift</small></button>
+        <button type="button" class="pad-btn pad-btn--throttle" data-pad="throttle" aria-label="油门"><span>油门</span><small>W / ↑</small></button>
+      </div>
+      <div class="pad-hint">按住按钮，或使用键盘 · <kbd>Shift</kbd> 氮气 · <kbd>Space</kbd> 手刹</div>
+    </div>
+
+    <!-- speedometer -->
+    <section class="hud speedo-hud ui-chrome" id="speedo-hud" aria-label="车辆速度与状态">
+      <div class="speedo-top">
+        <span class="kicker">GRAND TOURER · V12</span>
+        <span class="gear-indicator" id="gear-indicator">D</span>
+      </div>
+      <div class="speedo-gauge">
+        <svg viewBox="0 0 200 132" aria-hidden="true">
+          <path class="gauge-track" d="M 26 112 A 78 78 0 0 1 174 112" pathLength="100" />
+          <path class="gauge-fill" id="speedo-arc" d="M 26 112 A 78 78 0 0 1 174 112" pathLength="100" />
+          <g class="gauge-ticks" stroke="rgba(255,235,208,.35)" stroke-width="1.3">
+            <line x1="26" y1="112" x2="34" y2="108" transform="rotate(-44 100 116)"/>
+            <line x1="50" y1="57" x2="58" y2="63" />
+            <line x1="100" y1="34" x2="100" y2="43" />
+            <line x1="150" y1="57" x2="142" y2="63" />
+            <line x1="174" y1="112" x2="166" y2="108" transform="rotate(44 100 116)"/>
+          </g>
+        </svg>
+        <div class="speedo-readout">
+          <span id="car-speed">0</span>
+          <small>km/h</small>
+        </div>
+      </div>
+      <div class="speedo-bottom">
+        <span id="cruise-mode-label">AUTOPILOT · 100</span>
+        <span>GOLDEN COAST</span>
+      </div>
+    </section>
+
+    <!-- transition / cinema captions -->
+    <div id="transition-ui" aria-live="polite">
+      <div class="transition-mark"><span>A GOLDEN HOUR PICTURE</span><i></i><span>PELICAN · GOLDEN COAST</span></div>
+      <div class="caption" id="caption">
+        <span class="caption-kicker" id="caption-kicker">TAKE 01</span>
+        <strong class="caption-title" id="caption-title">靠边 · 减速</strong>
+        <span class="caption-sub" id="caption-sub">THE BIKE STOPS BY THE SEA</span>
+      </div>
+      <div class="transition-hint">换乘过场进行中 <span>·</span> 请欣赏镜头</div>
+    </div>
+
+    <!-- opening title card -->
+    <div id="opening-card" aria-hidden="true">
+      <span class="opening-kicker">A GOLDEN HOUR PICTURE</span>
+      <h1>鹈鹕 <em>与</em> 黄金海岸</h1>
+      <p>ACT I &nbsp;·&nbsp; COAST RUN</p>
+    </div>
+
+    <!-- toast -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- help modal -->
+    <div class="modal" id="help-modal" aria-hidden="true">
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <button class="modal__close" id="btn-close-help" type="button" aria-label="关闭帮助">×</button>
+        <span class="kicker">FIELD GUIDE · 指南</span>
+        <h2 id="help-title">镜头、单车与 GT 跑车</h2>
+        <div class="help-grid">
+          <section>
+            <h3><span>01</span> 镜头操控</h3>
+            <ul>
+              <li><b>拖拽画面</b> 环绕 / 移动镜头，所有电影机位都可以接管。</li>
+              <li><b>滚轮</b> 缩放；<b>双击</b> 回到当前机位的默认构图。</li>
+              <li><b>C</b> 在可用机位之间切换；<b>1</b>–<b>5</b> 可直达汽车机位。</li>
+            </ul>
+          </section>
+          <section>
+            <h3><span>02</span> 海岸骑行</h3>
+            <ul>
+              <li><b>1 – 4</b> 或左侧卡片：电影巡航 / 极速冲刺 / 翘头特技 / 展翅滑行。</li>
+              <li>点击画面底部的大按钮 <b>「骑车」</b>，播放完整的停车、下车、上车、点火过场。</li>
+              <li>四种风格会改变速度、踏频、鹈鹕姿态、机位震动与镜头张力。</li>
+            </ul>
+          </section>
+          <section>
+            <h3><span>03</span> 驾驶阶段</h3>
+            <ul>
+              <li>左侧切换 <b>追尾 / 电影环绕 / 低机位 / 驾驶舱 / 座舱侧窗</b>，第一视角驾驶舱、侧窗特写与三种外景自由选择。</li>
+              <li><b>自动驾驶</b>：三档巡航速度，自动保持车道并随道路缓慢摆动。</li>
+              <li><b>人工接管</b>：<b>W</b> 油门，<b>S</b> 刹车 / 倒车，<b>A D</b> 或 <b>← →</b> 转向，<b>Shift</b> 氮气，<b>Space</b> 手刹；也可按住屏幕按钮。</li>
+              <li>自动驾驶中按下任意驾驶键会立即接管；点「自动驾驶」或按 <b>F</b> 交还控制权。</li>
+            </ul>
+          </section>
+          <section>
+            <h3><span>04</span> 放映设置</h3>
+            <ul>
+              <li><b>H</b> 隐藏 / 显示全部界面，享受纯粹的电影画面。</li>
+              <li><b>B</b> 开关电影宽银幕遮幅；右上角可切换画质与程序化环境音效。</li>
+              <li>场景、模型、纹理、音效均为实时程序化生成，无需联网。</li>
+            </ul>
+          </section>
+        </div>
+        <div class="help-foot">
+          <button id="btn-replay" class="ghost-btn" type="button">重播这部短片</button>
+          <span>建议佩戴耳机并全屏观看 · 祝你驾驶愉快</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- loading overlay -->
+    <div id="loading">
+      <div class="loading-glow" aria-hidden="true"></div>
+      <div class="loading-inner">
+        <span class="loading-kicker">A GOLDEN HOUR PICTURE</span>
+        <h1 class="loading-title">Pelican <em>Golden Coast</em></h1>
+        <p class="loading-cn">鹈鹕 · 黄金海岸</p>
+        <div class="loader"><span></span></div>
+        <p class="loading-status" id="loading-status">正在搭建黄昏的海岸线…</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:200;background:#050912;color:#fff3df;display:grid;place-items:center;padding:32px;text-align:center;font-family:sans-serif;">
+      本片需要启用 JavaScript 与 WebGL 才能放映。
+    </div>
+  </noscript>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
